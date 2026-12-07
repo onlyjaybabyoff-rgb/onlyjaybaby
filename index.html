@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>onlyjaybaby</title>
-<meta name="description" content="Pas ma vie (B & L), le nouveau single d'onlyjaybaby, sort le 13 novembre 2026. Sur moi, Making peace et Life déjà disponibles.">
+<meta name="description" content="Allieur, le nouveau single d'onlyjaybaby, sort le 11 décembre 2026. Rêve, Pas ma vie, Sur moi, Making peace et Life déjà disponibles.">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap');
 
@@ -121,6 +121,10 @@
     filter:brightness(0.55) saturate(1.05);
   }
   .hero video{ object-position:50% 30%; }
+  .hero video.hero-wide{ object-position:50% 100%; }
+  .hero video.hero-tall{ object-position:50% 0%; }
+  @media (min-aspect-ratio: 1/1){ .hero video.hero-tall{ display:none; } }
+  @media (max-aspect-ratio: 1/1){ .hero video.hero-wide{ display:none; } }
   .hero .hero-bg{ filter:brightness(0.78) saturate(1.05); animation:heroZoom 26s ease-in-out infinite alternate; transform-origin:40% 60%; }
   @keyframes heroZoom{ from{ transform:scale(1); } to{ transform:scale(1.08); } }
   @media (prefers-reduced-motion: reduce){ .hero .hero-bg{ animation:none; } }
@@ -617,7 +621,7 @@
 
 <div class="fullscreen-menu" id="fullscreenMenu">
   <ul class="fs-links">
-    <li><a href="#presave" class="fs-link">Pas ma vie</a></li>
+    <li><a href="#presave" class="fs-link">Allieur</a></li>
     <li><a href="#about" class="fs-link">Artiste</a></li>
     <li><a href="#ecoute" class="fs-link">Écouter</a></li>
     <li><a href="#clip" class="fs-link">Clip</a></li>
@@ -648,15 +652,16 @@
 </div>
 
 <div class="hero" id="hero">
-  <video autoplay muted loop playsinline preload="auto" poster="pas-ma-vie-cover.jpg" src="pas-ma-vie-canvas.mp4" aria-hidden="true"></video>
+  <video class="hero-wide" autoplay muted loop playsinline preload="auto" src="allieur-hero-large.mp4" aria-hidden="true"></video>
+  <video class="hero-tall" autoplay muted loop playsinline preload="auto" poster="allieur-photo.jpg" src="allieur-canvas.mp4" aria-hidden="true"></video>
   <div class="hero-veil"></div>
   <canvas class="hero-dust" id="heroDust" aria-hidden="true"></canvas>
   <div class="hero-kinetic">
-    <div class="line">Pas ma vie<br><em id="heroStatus">arrive le 13.11.</em></div>
+    <div class="line">Allieur<br><em id="heroStatus">arrive le 11.12.</em></div>
     <div class="hero-tag">onlyjaybaby — nouveau single</div>
     <div class="hero-cta">
       <a class="btn-presave js-ete-link" href="https://instagram.com/onlyjaybabyoff" target="_blank" rel="noopener"><span class="js-presave-long">Suivre sur Instagram</span><span class="arrow">→</span></a>
-      <div class="hero-date" id="heroDate">Sortie le 13 novembre 2026</div>
+      <div class="hero-date" id="heroDate">Sortie le 11 décembre 2026</div>
     </div>
   </div>
   <div class="scroll-cue"><span class="stick"></span>scroll</div>
@@ -664,8 +669,8 @@
 
 <div class="marquee">
   <div class="marquee-track">
-    <span>Pas ma vie <em>—</em> onlyjaybaby <em>—</em> <i class="js-marquee">13 novembre 2026</i> <em>—</em> <i class="js-marquee2">bientôt partout</i> <em>—</em> Pas ma vie <em>—</em> onlyjaybaby <em>—</em> <i class="js-marquee">13 novembre 2026</i> <em>—</em> <i class="js-marquee2">bientôt partout</i> <em>—</em></span>
-    <span>Pas ma vie <em>—</em> onlyjaybaby <em>—</em> <i class="js-marquee">13 novembre 2026</i> <em>—</em> <i class="js-marquee2">bientôt partout</i> <em>—</em> Pas ma vie <em>—</em> onlyjaybaby <em>—</em> <i class="js-marquee">13 novembre 2026</i> <em>—</em> <i class="js-marquee2">bientôt partout</i> <em>—</em></span>
+    <span>Allieur <em>—</em> onlyjaybaby <em>—</em> <i class="js-marquee">11 décembre 2026</i> <em>—</em> <i class="js-marquee2">bientôt partout</i> <em>—</em> Allieur <em>—</em> onlyjaybaby <em>—</em> <i class="js-marquee">11 décembre 2026</i> <em>—</em> <i class="js-marquee2">bientôt partout</i> <em>—</em></span>
+    <span>Allieur <em>—</em> onlyjaybaby <em>—</em> <i class="js-marquee">11 décembre 2026</i> <em>—</em> <i class="js-marquee2">bientôt partout</i> <em>—</em> Allieur <em>—</em> onlyjaybaby <em>—</em> <i class="js-marquee">11 décembre 2026</i> <em>—</em> <i class="js-marquee2">bientôt partout</i> <em>—</em></span>
   </div>
 </div>
 
@@ -674,9 +679,9 @@
   <div class="wrap section-inner">
     <div class="split">
       <div>
-        <div class="kicker" id="presaveKicker">Nouveau single — 13 novembre 2026</div>
-        <h2>Pas ma vie,<br><em id="presaveStatus">bientôt chez toi.</em></h2>
-        <p id="presaveText">« Pas ma vie », avec B &amp; L, sort le 13 novembre. Fais le pré-save maintenant : <strong>le titre s'ajoute tout seul à ta bibliothèque Spotify</strong> le jour de la sortie.</p>
+        <div class="kicker" id="presaveKicker">Nouveau single — 11 décembre 2026</div>
+        <h2>Allieur,<br><em id="presaveStatus">bientôt chez toi.</em></h2>
+        <p id="presaveText">« Allieur » sort le 11 décembre. Fais le pré-save maintenant : <strong>le titre s'ajoute tout seul à ta bibliothèque Spotify</strong> le jour de la sortie.</p>
         <div class="countdown" id="countdown" role="timer" aria-label="Temps restant avant la sortie">
           <div class="cell"><div class="n" id="cdDays">--</div><div class="l">jours</div></div>
           <div class="cell"><div class="n" id="cdHours">--</div><div class="l">heures</div></div>
@@ -689,7 +694,7 @@
       <div class="vinyl-wrap sleeve-wrap" id="vinylWrapPeace">
         <div class="sleeve">
           <canvas id="vinylPeace" class="vinyl3d sleeve-disc" width="440" height="440"></canvas>
-          <video class="sleeve-cover" src="pas-ma-vie-pochette-animee.mp4" poster="pas-ma-vie-cover.jpg" autoplay muted loop playsinline aria-label="Pochette animée de Pas ma vie : les rouleaux d'une machine à sous rouge tournent et s'arrêtent sur B, un cœur et L, et le titre s'allume en néon"></video>
+          <video class="sleeve-cover" src="allieur-pochette-animee.mp4" poster="allieur-cover.jpg" autoplay muted loop playsinline aria-label="Pochette animée d'Allieur : le titre peint en lettres de graffiti vertes sur un portique d'autoroute, sous un ciel qui défile"></video>
         </div>
         <div class="vinyl-hint">Glisse le disque pour le faire tourner</div>
       </div>
@@ -705,7 +710,7 @@
         <div class="kicker">L'artiste</div>
         <h2>Capturer<br><em>des instants de vie.</em></h2>
         <p>onlyjaybaby construit son univers autour d'une idée simple : <strong>capturer des instants de vie</strong>, ceux qu'on garde en mémoire longtemps après qu'ils soient passés.</p>
-        <p>« Life », son premier single, pose les bases d'un projet pensé pour durer — sombre, chaleureux, cinématographique. « Making peace » en est la suite, sortie le 15 octobre 2026, puis « Sur moi » le 23 octobre. « Pas ma vie » (B & L) arrive le 13 novembre.</p>
+        <p>« Life », son premier single, pose les bases d'un projet pensé pour durer — sombre, chaleureux, cinématographique. « Making peace » en est la suite, sortie le 15 octobre 2026, puis « Sur moi » le 23 octobre. « Pas ma vie » (B & L) a suivi le 13 novembre, puis « Rêve » le 27 novembre. « Allieur » arrive le 11 décembre.</p>
       </div>
       <div class="vinyl-wrap" id="vinylWrap">
         <canvas id="vinyl3d" class="vinyl3d" width="440" height="440"></canvas>
@@ -735,7 +740,15 @@
       </button>
       <button type="button" class="disc-card" data-i="3" aria-label="Pas ma vie">
         <img src="pas-ma-vie-cover.jpg" alt="Pochette de Pas ma vie" width="800" height="800">
-        <span class="disc-title">Pas ma vie</span><span class="disc-sub">Le 13 novembre 2026</span>
+        <span class="disc-title">Pas ma vie</span><span class="disc-sub">Sorti le 13 novembre 2026</span>
+      </button>
+      <button type="button" class="disc-card" data-i="4" aria-label="Rêve">
+        <img src="reve-cover.jpg" alt="Pochette de Rêve" width="800" height="800">
+        <span class="disc-title">Rêve</span><span class="disc-sub">Sorti le 27 novembre 2026</span>
+      </button>
+      <button type="button" class="disc-card" data-i="5" aria-label="Allieur">
+        <img src="allieur-cover.jpg" alt="Pochette d'Allieur" width="800" height="800">
+        <span class="disc-title">Allieur</span><span class="disc-sub">Le 11 décembre 2026</span>
       </button>
     </div>
     <div class="discs-bar" role="group" aria-label="Lecteur">
@@ -793,14 +806,14 @@
       </div>
       <div>
         <div class="kicker" style="font-size:13px; color:var(--gold); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:20px;">Ta carte</div>
-        <h3 id="fanTitle">Une carte Pas ma vie <em>à ton nom.</em></h3>
+        <h3 id="fanTitle">Une carte Allieur <em>à ton nom.</em></h3>
         <p>Écris ton prénom, le site dessine ta carte. Elle reste sur ton téléphone, rien n'est envoyé.</p>
         <form class="field-row" id="fanForm">
           <input type="text" id="fanName" maxlength="18" placeholder="Ton prénom" autocomplete="given-name" aria-label="Ton prénom" required>
           <button type="submit" class="btn-ghost">Créer ma carte</button>
         </form>
         <div class="fan-card" id="fanCard" hidden>
-          <img id="fanCardImg" alt="Ta carte de fan Pas ma vie">
+          <img id="fanCardImg" alt="Ta carte de fan Allieur">
           <div class="note">Appui long (ou clic droit) sur la carte pour l'enregistrer, puis partage-la en story.</div>
         </div>
       </div>
@@ -830,7 +843,7 @@
       <div class="vip-track" data-file="vip-c.mp4">
         <img src="pas-ma-vie-cover.jpg" alt="Pochette de Pas ma vie : une machine à sous rouge marquée B et L, devant un rideau de velours vert">
         <div class="vt-body">
-          <div class="vt-kicker">En avant-première · sortie le 13 novembre</div>
+          <div class="vt-kicker">Disponible partout depuis le 13 novembre</div>
           <h3 class="vt-title">Pas ma vie</h3>
           <audio controls controlsList="nodownload" preload="none" hidden></audio>
           <div class="vt-msg" aria-live="polite"></div>
@@ -1098,10 +1111,10 @@
 
 
 <script>
-// SORTIE EN COURS : Pas ma vie (B & L), 13 novembre 2026. Le lien HyperFollow est dans url : tous les boutons passent dessus.
-var ETE = { date: new Date(2026, 10, 13, 0, 0, 0).getTime(), url: 'https://distrokid.com/hyperfollow/onlyjaybaby/pas-ma-vie-b--l', ig: 'https://instagram.com/onlyjaybabyoff',
+// SORTIE EN COURS : Allieur, 11 décembre 2026. Le lien HyperFollow est dans url : tous les boutons passent dessus.
+var ETE = { date: new Date(2026, 11, 11, 0, 0, 0).getTime(), url: 'https://distrokid.com/hyperfollow/onlyjaybaby/allieur', ig: 'https://instagram.com/onlyjaybabyoff',
   link: function(){ return this.url || this.ig; } };
-// RELEASE STATE + COUNTDOWN (Pas ma vie — 13 novembre 2026)
+// RELEASE STATE + COUNTDOWN (Allieur — 11 décembre 2026)
 (function(){
   var RELEASE = ETE.date;
   var $ = function(id){ return document.getElementById(id); };
@@ -1115,11 +1128,11 @@ var ETE = { date: new Date(2026, 10, 13, 0, 0, 0).getTime(), url: 'https://distr
     if($('heroStatus')) $('heroStatus').textContent = 'est disponible.';
     if($('heroDate')) $('heroDate').textContent = 'Disponible partout';
     if($('presaveKicker')) $('presaveKicker').textContent = 'Nouveau single — disponible';
-    if($('presaveStatus')) $('presaveStatus').textContent = 'est disponible.';
+    if($('presaveStatus')) $('presaveStatus').textContent = 'enfin chez toi.';
     if($('presaveText')) $('presaveText').textContent = 'Le nouveau single est sorti. Choisis ta plateforme et lance-le.';
     if($('presaveMeta')) $('presaveMeta').textContent = ETE.url ? 'Toutes les plateformes via HyperFollow.' : 'Le lien d\'écoute arrive sur Instagram.';
     if($('countdown')) $('countdown').hidden = true;
-    setText('.js-presave-long', ETE.url ? 'Écouter Pas ma vie' : 'Suivre sur Instagram');
+    setText('.js-presave-long', ETE.url ? 'Écouter Allieur' : 'Suivre sur Instagram');
     setText('.js-presave-short', ETE.url ? 'Écouter' : 'Suivre');
     setText('.js-marquee', 'disponible partout');
     setText('.js-marquee2', 'écoute maintenant');
@@ -1164,7 +1177,9 @@ var ETE = { date: new Date(2026, 10, 13, 0, 0, 0).getTime(), url: 'https://distr
     {what:'Un morceau', title:'Life', label:'Écouter sur Spotify →', href:'https://open.spotify.com/track/630CoxrTU1xtK6bTFOLqdL'},
     {what:'Un morceau', title:'Making peace', label:'Écouter →', href:'https://distrokid.com/hyperfollow/onlyjaybaby/making-peace'},
     {what:'Un morceau', title:'Sur moi', label:'Écouter →', href:'https://distrokid.com/hyperfollow/onlyjaybaby/sur-moi'},
-    {what:'Bientôt', title:'Pas ma vie, le 13 novembre', label:'Suivre sur Instagram →', href:ETE.link()},
+    {what:'Un morceau', title:'Pas ma vie', label:'Écouter →', href:'https://distrokid.com/hyperfollow/onlyjaybaby/pas-ma-vie-b--l'},
+    {what:'Un morceau', title:'Rêve', label:'Écouter →', href:'https://distrokid.com/hyperfollow/onlyjaybaby/rve'},
+    {what:'Bientôt', title:'Allieur, le 11 décembre', label:'Pré-save →', href:ETE.link()},
     {what:'Une vidéo', title:'Life, les coulisses', label:'Voir la vidéo →', target:'clip'}
   ];
   photos.forEach(function(img, i){ pool.push({what:'Une photo', title:'Photo n° ' + (i + 1) + ' de la galerie', label:'Voir en grand →', photo:img}); });
@@ -1215,7 +1230,7 @@ var ETE = { date: new Date(2026, 10, 13, 0, 0, 0).getTime(), url: 'https://distr
       var im = new Image();
       im.onload = function(){ coverImg = im; res(im); };
       im.onerror = function(){ res(null); };
-      im.src = 'pas-ma-vie-cover.jpg';
+      im.src = 'allieur-cover.jpg';
     });
   }
   // texte espacé lettre par lettre (petites capitales des billets)
@@ -1232,11 +1247,11 @@ var ETE = { date: new Date(2026, 10, 13, 0, 0, 0).getTime(), url: 'https://distr
     x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath();
   }
   function draw(name, cover){
-    var W = 1080, H = 1350, RED = '#c4587a', INK = '#16120f', CREAM = '#f3eadb';
+    var W = 1080, H = 1350, RED = '#e07a1c', INK = '#16120f', CREAM = '#f3eadb';
     var c = document.createElement('canvas'); c.width = W; c.height = H;
     var x = c.getContext('2d');
     x.fillStyle = '#0b0a08'; x.fillRect(0, 0, W, H);
-    // fond : la pochette de Pas ma vie, recadrée sur toute la hauteur
+    // fond : la pochette d'Allieur (le titre est déjà peint dessus)
     if(cover){ x.drawImage(cover, 0, 40, W, W); }   // pochette entière, centrée sur la largeur de la carte
     else { var rg = x.createRadialGradient(W / 2, 520, 40, W / 2, 520, 760); rg.addColorStop(0, '#7a0f12'); rg.addColorStop(1, '#0b0a08'); x.fillStyle = rg; x.fillRect(0, 0, W, H); }
     var shade = x.createLinearGradient(0, 0, 0, H);
@@ -1255,9 +1270,9 @@ var ETE = { date: new Date(2026, 10, 13, 0, 0, 0).getTime(), url: 'https://distr
     x.textAlign = 'center';
     x.shadowColor = 'rgba(0,0,0,0.6)'; x.shadowBlur = 30;
     x.fillStyle = CREAM; x.font = 'italic 500 178px Fraunces, Georgia, serif';
-    x.fillText('Pas ma vie', W / 2, 790);
+    if(!cover) x.fillText('Allieur', W / 2, 790);
     x.shadowBlur = 0;
-    x.fillStyle = '#e8c690'; x.font = '700 24px Manrope, Arial, sans-serif'; spaced(x, 'NOUVEAU SINGLE  ·  13.11.2026', W / 2, 850, 6);
+    x.fillStyle = '#e8c690'; x.font = '700 24px Manrope, Arial, sans-serif'; spaced(x, 'NOUVEAU SINGLE  ·  11.12.2026', W / 2, cover ? 896 : 850, 6);
     // talon de billet crème, découpé (encoches et pointillés)
     var t = document.createElement('canvas'); t.width = W; t.height = H;
     var y = t.getContext('2d');
@@ -1283,7 +1298,7 @@ var ETE = { date: new Date(2026, 10, 13, 0, 0, 0).getTime(), url: 'https://distr
     x.font = '800 18px Manrope, Arial, sans-serif'; x.fillStyle = 'rgba(22,18,15,0.55)';
     spaced(x, 'SORTIE', L + 50, cut + 50, 4, 'left'); spaced(x, 'ÉMISE LE', L + 300, cut + 50, 4, 'left');
     x.font = '700 30px Manrope, Arial, sans-serif'; x.fillStyle = INK;
-    x.textAlign = 'left'; x.fillText('13.11.2026', L + 50, cut + 88); x.fillText(issued, L + 300, cut + 88);
+    x.textAlign = 'left'; x.fillText('11.12.2026', L + 50, cut + 88); x.fillText(issued, L + 300, cut + 88);
     var hsh = 7; for(var k = 0; k < name.length; k++) hsh = (hsh * 31 + name.charCodeAt(k)) >>> 0;
     var bx = L + PW - 50, bw;
     x.fillStyle = INK;
@@ -1295,7 +1310,7 @@ var ETE = { date: new Date(2026, 10, 13, 0, 0, 0).getTime(), url: 'https://distr
     var show = function(cover){
       img.src = draw(name, cover);
       card.hidden = false;
-      if(title){ title.textContent = ''; title.append('Ta carte Pas ma vie, '); var em = document.createElement('em'); em.textContent = name + '.'; title.appendChild(em); }
+      if(title){ title.textContent = ''; title.append('Ta carte Allieur, '); var em = document.createElement('em'); em.textContent = name + '.'; title.appendChild(em); }
       if(animate && card.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
         card.animate([{opacity:0, transform:'translateY(20px) rotate(-2deg)'},{opacity:1, transform:'translateY(0) rotate(0)'}], {duration:700, easing:'cubic-bezier(.22,1,.36,1)'});
       }
@@ -1634,7 +1649,7 @@ var ETE = { date: new Date(2026, 10, 13, 0, 0, 0).getTime(), url: 'https://distr
     loop();
   }
 
-  makeVinyl('vinylPeace', 'vinylWrapPeace', ['Pas ma', 'vie'], 58, 'pas-ma-vie-cover.jpg');
+  makeVinyl('vinylPeace', 'vinylWrapPeace', ['Allieur'], 96, 'allieur-cover.jpg');
   makeVinyl('vinyl3d', 'vinylWrap', ['Life'], 96);
 })();
 </script>
@@ -2415,11 +2430,15 @@ var ETE = { date: new Date(2026, 10, 13, 0, 0, 0).getTime(), url: 'https://distr
       platforms:[['Toutes les plateformes', 'https://distrokid.com/hyperfollow/onlyjaybaby/making-peace']]},
     {title:'Sur moi', cover:'sur-moi-cover.jpg', src:null, link:'https://distrokid.com/hyperfollow/onlyjaybaby/sur-moi', label:'Écouter →', sub:'onlyjaybaby',
       platforms:[['Toutes les plateformes', 'https://distrokid.com/hyperfollow/onlyjaybaby/sur-moi']]},
-    {title:'Pas ma vie', cover:'pas-ma-vie-cover.jpg', src:null, link:ETE.link(), label:ETE.url ? 'Pré-save →' : 'Suivre →', sub:'Sortie le 13 novembre 2026',
+    {title:'Pas ma vie', cover:'pas-ma-vie-cover.jpg', src:null, link:'https://distrokid.com/hyperfollow/onlyjaybaby/pas-ma-vie-b--l', label:'Écouter →', sub:'onlyjaybaby',
+      platforms:[['Toutes les plateformes', 'https://distrokid.com/hyperfollow/onlyjaybaby/pas-ma-vie-b--l']]},
+    {title:'Rêve', cover:'reve-cover.jpg', src:null, link:'https://distrokid.com/hyperfollow/onlyjaybaby/rve', label:'Écouter →', sub:'onlyjaybaby',
+      platforms:[['Toutes les plateformes', 'https://distrokid.com/hyperfollow/onlyjaybaby/rve']]},
+    {title:'Allieur', cover:'allieur-cover.jpg', src:null, link:ETE.link(), label:ETE.url ? 'Pré-save →' : 'Suivre →', sub:'Sortie le 11 décembre 2026',
       platforms:[[ETE.url ? 'Pré-save' : 'Suivre sur Instagram', ETE.link()]]}
   ];
-  if(Date.now() >= ETE.date){ RELEASES[3].sub = 'onlyjaybaby'; if(ETE.url){ RELEASES[3].label = 'Écouter →'; RELEASES[3].platforms[0][0] = 'Toutes les plateformes'; } }
-  var cur = 3;
+  if(Date.now() >= ETE.date){ RELEASES[5].sub = 'onlyjaybaby'; if(ETE.url){ RELEASES[5].label = 'Écouter →'; RELEASES[5].platforms[0][0] = 'Toutes les plateformes'; } }
+  var cur = 5;
   var PLAY = 'M7 5v14l12-7z', PAUSE = 'M6 5h4v14H6zM14 5h4v14h-4z';
   function layout(){
     cards.forEach(function(c, i){
