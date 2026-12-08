@@ -279,9 +279,12 @@
   function fin(gagne){
     if(gagne){
       setState('win'); winT = 0; sfx.win();
-      montre('win', '<div class="big">Sortie prise.</div><div class="sub">ALLIEUR · le 11 décembre 2026</div>' +
-        '<div class="ac-row"><button type="button" class="ac-mbtn" data-act="enter">Voir la suite →</button></div>');
-      autoT = setTimeout(entrer, 3200);
+      try{ localStorage.setItem('ojb-fonds-code', 'PORTIQUE'); }catch(e){}
+      try{ window.dispatchEvent(new CustomEvent('ojb:fonds')); }catch(e){}
+      montre('win', '<div class="big">Sortie prise.</div><div class="sub">ALLIEUR · ' + (sortie ? 'disponible partout' : 'le 11 décembre 2026') + '</div>' +
+        '<div class="sub ac-code">Code fonds d\'écran : <b>PORTIQUE</b></div>' +
+        '<div class="ac-row"><button type="button" class="ac-mbtn" data-act="fonds">Mes fonds d\'écran →</button>' +
+        '<button type="button" class="ac-mbtn ghost" data-act="enter">Entrer</button></div>');
     } else {
       setState('over'); sfx.over();
       montre('', '<div class="big">Game over.</div><div class="sub">Toujours les mêmes rues…</div>' +
@@ -292,7 +295,8 @@
   msg.addEventListener('click', function(e){
     var b = e.target.closest('button'); if(!b) return;
     e.stopPropagation();
-    if(b.getAttribute('data-act') === 'again') demarrer(); else entrer();
+    var act = b.getAttribute('data-act');
+    if(act === 'again') demarrer(); else entrer(act === 'fonds' ? 'fonds' : undefined);
   });
 
   // ---------- commandes ----------
@@ -314,7 +318,7 @@
   scr.addEventListener('pointerdown', function(e){
     if(e.target.closest('button')) return;
     if(state === 'title'){ demarrer(); return; }
-    if(state === 'win'){ entrer(); return; }
+    if(state === 'win'){ return; }
     if(state !== 'play') return;
     var r = scr.getBoundingClientRect();
     bouge(e.clientX - r.left < r.width / 2 ? -1 : 1);
@@ -326,9 +330,13 @@
   btnStart.addEventListener('click', function(e){ e.stopPropagation(); if(state === 'win') entrer(); else demarrer(); });
   btnSkip.addEventListener('click', function(){ entrer(); });
   // « Écouter maintenant » : l'extrait du dernier titre part tout de suite (dans le clic, pour que le navigateur l'autorise), puis on arrive sur le lecteur
+  // le jour de la sortie (et les 14 jours suivants), le bouton ouvre la première écoute d'Allieur
+  var E = window.ETE, now = Date.now();
+  var sortie = !!(E && now >= E.date), premiere = sortie && now < E.date + 14 * 864e5;
+  if(premiere) btnListen.innerHTML = '<span aria-hidden="true">▶</span> Première écoute d\'Allieur';
   btnListen.addEventListener('click', function(){
-    try{ window.dispatchEvent(new CustomEvent('ojb:ecouter')); }catch(e){}
-    entrer('ecoute');
+    try{ window.dispatchEvent(new CustomEvent(premiere ? 'ojb:premiere' : 'ojb:ecouter')); }catch(e){}
+    entrer(premiere ? 'presave' : 'ecoute');
   });
   function clavier(e){
     if(parti) return;
@@ -355,8 +363,8 @@
       if(A.parentNode) A.parentNode.removeChild(A);
       document.body.classList.add('hero-in');
       try{ if(AC) AC.close(); }catch(e){}
-      var h = document.getElementById(dest === 'ecoute' ? 'ecoute' : 'hero');
-      if(h) h.scrollIntoView({block:'start', behavior:dest === 'ecoute' && !reduce ? 'smooth' : 'auto'});
+      var h = document.getElementById(dest || 'hero') || document.getElementById('hero');
+      if(h) h.scrollIntoView({block:'start', behavior:dest && !reduce ? 'smooth' : 'auto'});
     }
     if(reduce){ A.classList.add('ac-out'); setTimeout(fini, 450); return; }
     // on plonge dans l'écran

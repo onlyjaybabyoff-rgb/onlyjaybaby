@@ -136,6 +136,8 @@ html.arcade-on .arcade{
 .ac-msg .big{ font-family:'Anton', Impact, sans-serif; font-size:calc(var(--w) * .1); line-height:.95; text-transform:uppercase; }
 .ac-msg .sub{ font-size:max(10px, calc(var(--w) * .024)); font-weight:700; letter-spacing:.06em; }
 .ac-msg.win .big, .ac-msg.win .sub{ background:var(--lime); padding:.08em .35em; box-shadow:0 0 0 2px var(--ink); }
+.ac-msg.win .ac-code{ background:var(--ink); color:var(--lime); box-shadow:0 0 0 2px var(--lime); }
+.ac-msg .ac-code b{ font-family:'Anton', Impact, sans-serif; font-weight:400; letter-spacing:.12em; font-size:1.25em; }
 .ac-row{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
 .ac-mbtn{
   font:800 max(10px, calc(var(--w) * .021)) 'Manrope', sans-serif; letter-spacing:.14em; text-transform:uppercase;

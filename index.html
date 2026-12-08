@@ -656,6 +656,88 @@
   .dr-play:disabled{ width:auto; padding:0 12px; border-radius:999px; font-size:11px; font-weight:800; letter-spacing:.04em; color:var(--smoke); border-color:var(--hairline); background:transparent; cursor:default; }
   .dr-play:focus-visible, .al-btn:focus-visible, .hero-listen:focus-visible{ outline:2px solid var(--gold-bright); outline-offset:3px; }
 </style>
+<style>
+  /* ---------- première écoute (jour de sortie) ---------- */
+  .premiere-note{ font-size:13px; color:var(--smoke); margin:-6px 0 22px; }
+  .btn-premiere{ display:inline-flex; align-items:center; gap:10px; margin:0 0 22px; padding:16px 26px; border:0; border-radius:999px; background:#b8f04a; color:#13240b; font:800 14px/1 var(--font-body); letter-spacing:.06em; text-transform:uppercase; cursor:pointer; box-shadow:0 0 0 0 rgba(184,240,74,.6); animation:prPulse 2.2s ease-out infinite; }
+  .btn-premiere:hover{ background:#d2ff7a; }
+  .btn-premiere:focus-visible{ outline:2px solid var(--cream); outline-offset:3px; }
+  @keyframes prPulse{ 0%{ box-shadow:0 0 0 0 rgba(184,240,74,.55); } 70%{ box-shadow:0 0 0 18px rgba(184,240,74,0); } 100%{ box-shadow:0 0 0 0 rgba(184,240,74,0); } }
+  .premiere{ position:fixed; inset:0; z-index:997; display:flex; align-items:center; justify-content:center; background:#05070d; color:#f4f1e8; text-align:center; overflow:hidden; }
+  .premiere[hidden]{ display:none; }
+  .pr-bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.35; filter:blur(6px) saturate(1.1); transform:scale(1.06); }
+  .pr-veil{ position:absolute; inset:0; background:radial-gradient(ellipse at center, rgba(5,7,13,.35), rgba(5,7,13,.9) 75%); }
+  .pr-close{ position:absolute; top:max(16px, env(safe-area-inset-top)); right:18px; z-index:3; width:46px; height:46px; border-radius:50%; border:1px solid rgba(244,241,232,.3); background:rgba(5,7,13,.5); color:inherit; font-size:24px; line-height:1; cursor:pointer; }
+  .pr-step{ position:relative; z-index:2; display:none; flex-direction:column; align-items:center; gap:16px; padding:24px; max-width:620px; width:100%; }
+  .premiere[data-step="count"] .pr-count, .premiere[data-step="listen"] .pr-listen, .premiere[data-step="mot"] .pr-mot, .premiere[data-step="fin"] .pr-fin{ display:flex; animation:prIn .5s ease both; }
+  @keyframes prIn{ from{ opacity:0; transform:translateY(12px); } to{ opacity:1; transform:none; } }
+  .pr-kicker{ font:800 12px/1 var(--font-body); letter-spacing:.24em; text-transform:uppercase; color:#b8f04a; }
+  .pr-num{ font-family:'Anton', Impact, sans-serif; font-size:clamp(120px, 34vw, 260px); line-height:1; color:#b8f04a; text-shadow:0 0 40px rgba(184,240,74,.45); }
+  .pr-num.go{ animation:prTick .9s ease both; }
+  @keyframes prTick{ from{ transform:scale(1.35); opacity:0; } 30%{ opacity:1; } to{ transform:scale(1); opacity:1; } }
+  .pr-cover{ width:min(62vw, 46vh, 380px); aspect-ratio:1; object-fit:cover; border-radius:6px; box-shadow:0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(184,240,74,.12); }
+  .pr-title{ font-family:var(--font-display); font-weight:400; font-size:clamp(40px, 8vw, 72px); line-height:1; margin:0; }
+  .pr-prog{ width:min(80vw, 380px); height:4px; border-radius:4px; background:rgba(244,241,232,.15); overflow:hidden; }
+  .pr-prog span{ display:block; height:100%; width:0; background:#b8f04a; }
+  .pr-time{ font-size:13px; color:rgba(244,241,232,.65); font-variant-numeric:tabular-nums; }
+  .pr-skip, .pr-next, .pr-again{ background:none; border:0; color:rgba(244,241,232,.7); font:700 13px/1 var(--font-body); letter-spacing:.08em; text-transform:uppercase; cursor:pointer; padding:12px 14px; }
+  .pr-next{ color:#13240b; background:#b8f04a; border-radius:999px; padding:15px 24px; }
+  .pr-skip:hover, .pr-again:hover{ color:#f4f1e8; }
+  .pr-video{ width:min(84vw, 44vh, 360px); aspect-ratio:9/16; object-fit:cover; border-radius:14px; background:#000; }
+  .pr-video[hidden]{ display:none; }
+  .pr-quote{ margin:0; font-family:var(--font-display); font-style:italic; font-size:clamp(22px, 4.4vw, 32px); line-height:1.35; max-width:30ch; }
+  .pr-quote[hidden]{ display:none; }
+  .pr-quote cite{ display:block; margin-top:14px; font:700 12px/1 var(--font-body); font-style:normal; letter-spacing:.2em; text-transform:uppercase; color:#b8f04a; }
+  .pr-actions{ display:flex; flex-direction:column; gap:12px; width:min(86vw, 360px); margin-top:8px; }
+  .pr-actions a{ display:block; padding:16px 20px; border-radius:999px; font:800 13px/1.2 var(--font-body); letter-spacing:.06em; text-transform:uppercase; }
+  .pr-main{ background:#b8f04a; color:#13240b; }
+  .pr-alt{ border:1px solid rgba(244,241,232,.3); color:#f4f1e8; }
+  .pr-alt b{ color:#b8f04a; letter-spacing:.12em; }
+  @media (prefers-reduced-motion: reduce){ .btn-premiere, .pr-num.go, .pr-step{ animation:none !important; } }
+
+  /* ---------- kit pour créer ---------- */
+  .kit-head{ max-width:640px; margin-bottom:44px; }
+  .kit-head .kicker{ font-size:13px; color:var(--gold); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:20px; }
+  .kit-head h2{ font-family:var(--font-display); font-weight:300; font-size:clamp(34px,5vw,58px); line-height:1.05; margin:0 0 26px 0; }
+  .kit-head h2 em{ font-style:italic; color:var(--gold-bright); font-weight:500; }
+  .kit-head p{ font-size:17px; line-height:1.8; color:var(--smoke); max-width:52ch; margin:0; }
+  .kit-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:22px; }
+  .kit-card{ border:1px solid var(--hairline); border-radius:18px; padding:20px; display:grid; gap:16px; background:rgba(255,255,255,.015); }
+  .kit-top{ display:grid; grid-template-columns:72px 1fr; gap:16px; align-items:center; }
+  .kit-top img{ width:72px; height:72px; border-radius:10px; object-fit:cover; display:block; }
+  .kit-name{ font-family:var(--font-display); font-size:28px; line-height:1.1; color:var(--cream); }
+  .kit-meta{ font-size:12px; color:var(--smoke); letter-spacing:.04em; margin-top:4px; }
+  .kit-files{ list-style:none; margin:0; padding:0; display:grid; gap:2px; }
+  .kit-file{ display:grid; grid-template-columns:40px 1fr auto; gap:12px; align-items:center; padding:10px 0; border-top:1px solid var(--hairline); }
+  .kit-play{ width:40px; height:40px; border-radius:50%; border:1px solid var(--hairline); background:none; color:var(--cream); cursor:pointer; display:grid; place-items:center; }
+  .kit-play:hover, .kit-play[aria-pressed="true"]{ border-color:var(--gold); color:var(--gold-bright); }
+  .kit-play svg{ width:15px; height:15px; fill:currentColor; }
+  .kit-fname{ font-size:14px; color:var(--cream); font-weight:600; }
+  .kit-fsub{ display:block; font-size:12px; color:var(--smoke); font-weight:400; margin-top:2px; }
+  .kit-dl{ font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-bright); padding:10px 0 10px 8px; white-space:nowrap; }
+  .kit-dl:hover{ color:var(--cream); }
+  .kit-soon{ font-size:14px; color:var(--smoke); line-height:1.55; padding:12px 0 4px; border-top:1px solid var(--hairline); }
+  .kit-soon a{ color:var(--gold-bright); border-bottom:1px solid var(--hairline); }
+  .kit-rules{ display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; margin-top:34px; padding:24px; border:1px solid var(--hairline); border-radius:18px; }
+  .kr-title{ font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; margin-bottom:10px; color:var(--cream); }
+  .kr-title.ok{ color:#9fd86a; } .kr-title.no{ color:var(--ember); }
+  .kit-rules ul{ margin:0; padding-left:18px; display:grid; gap:7px; font-size:14px; line-height:1.5; color:var(--smoke); }
+  .kit-rules + .privacy-note a, .kit-head a{ color:var(--gold-bright); border-bottom:1px solid var(--hairline); }
+  @media (max-width:820px){ .kit-rules{ grid-template-columns:1fr; } }
+
+  /* ---------- fonds d'écran ---------- */
+  .fonds-hint{ font-size:14px; color:var(--smoke); }
+  .split p.fonds-hint a{ color:var(--gold-bright); border-bottom:1px solid var(--hairline); }
+  .fonds-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
+  .fonds-item{ margin:0; display:grid; gap:10px; }
+  .fonds-item .fi-img{ position:relative; aspect-ratio:1290/2796; border-radius:16px; overflow:hidden; background:var(--panel); border:1px solid var(--hairline); }
+  .fonds-item img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .fonds-item .fi-lock{ position:absolute; inset:0; display:grid; place-items:center; font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--cream); background:rgba(11,10,8,.25); }
+  .fonds-item figcaption{ font-size:13px; color:var(--smoke); display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
+  .fonds-item figcaption a{ font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-bright); }
+  .fonds-tip, .split p.fonds-tip{ grid-column:1 / -1; font-size:13px; color:var(--smoke); line-height:1.55; margin:6px 0 0; }
+  @media (max-width:560px){ .fonds-grid{ gap:8px; } .fonds-item figcaption{ flex-direction:column; gap:4px; } }
+</style>
 </head>
 <body>
 
@@ -736,9 +818,11 @@
     <li><a href="#about" class="fs-link">Artiste</a></li>
     <li><a href="#ecoute" class="fs-link">Écouter</a></li>
     <li><a href="#suivre" class="fs-link">Où écouter</a></li>
+    <li><a href="#creer" class="fs-link">Créer</a></li>
     <li><a href="#clip" class="fs-link">Clip</a></li>
     <li><a href="#gallery" class="fs-link">Galerie</a></li>
     <li><a href="#fan" class="fs-link">Pour toi</a></li>
+    <li><a href="#fonds" class="fs-link">Fonds d'écran</a></li>
     <li><a href="#vip" class="fs-link">VIP</a></li>
     <li><a href="#contact" class="fs-link">Contact</a></li>
     <li><a href="./?jeu" class="fs-link">Le jeu</a></li>
@@ -752,17 +836,54 @@
   <img id="lightboxImg" src="" alt="">
 </div>
 
+<div class="premiere" id="premiere" role="dialog" aria-modal="true" aria-label="Première écoute d'Allieur" data-step="count" hidden>
+  <video class="pr-bg" muted loop playsinline preload="none" data-src="allieur-hero-large.mp4" aria-hidden="true"></video>
+  <div class="pr-veil"></div>
+  <button type="button" class="pr-close" id="prClose" aria-label="Fermer la première écoute">×</button>
+  <div class="pr-step pr-count">
+    <div class="pr-kicker">Première écoute · Allieur</div>
+    <div class="pr-num" id="prNum" aria-live="assertive">3</div>
+  </div>
+  <div class="pr-step pr-listen">
+    <video class="pr-cover" muted loop playsinline preload="none" data-src="allieur-pochette-animee.mp4" poster="allieur-cover.jpg" aria-hidden="true"></video>
+    <div class="pr-kicker">Première écoute</div>
+    <h2 class="pr-title">Allieur</h2>
+    <div class="pr-prog" aria-hidden="true"><span id="prBar"></span></div>
+    <div class="pr-time" id="prTime">0:00 / 0:30</div>
+    <button type="button" class="pr-skip" data-go="mot">Passer →</button>
+  </div>
+  <div class="pr-step pr-mot">
+    <div class="pr-kicker">Un mot d'onlyjaybaby</div>
+    <video class="pr-video" id="prVideo" playsinline controls preload="none" hidden></video>
+    <blockquote class="pr-quote" id="prQuote"></blockquote>
+    <button type="button" class="pr-next" data-go="fin">Continuer →</button>
+  </div>
+  <div class="pr-step pr-fin">
+    <div class="pr-kicker">Disponible partout</div>
+    <h2 class="pr-title">Allieur est sorti.</h2>
+    <div class="pr-actions">
+      <a class="pr-main js-ete-link" href="https://distrokid.com/hyperfollow/onlyjaybaby/allieur" target="_blank" rel="noopener">Écouter en entier →</a>
+      <a class="pr-alt" href="#creer" data-close>Fais ta version : le kit</a>
+      <a class="pr-alt" href="#fonds" data-close data-fonds>Fonds d'écran · code <b>PORTIQUE</b></a>
+    </div>
+    <button type="button" class="pr-again" data-go="count">Revoir la première</button>
+  </div>
+  <audio id="prAudio" preload="none"></audio>
+</div>
+
 <div class="side-index" id="sideIndex">
   <a href="#hero" data-target="hero" class="active"><span class="bar"></span><span class="num">00</span></a>
   <a href="#presave" data-target="presave"><span class="bar"></span><span class="num">01</span></a>
   <a href="#about" data-target="about"><span class="bar"></span><span class="num">02</span></a>
   <a href="#ecoute" data-target="ecoute"><span class="bar"></span><span class="num">03</span></a>
   <a href="#suivre" data-target="suivre"><span class="bar"></span><span class="num">04</span></a>
-  <a href="#clip" data-target="clip"><span class="bar"></span><span class="num">05</span></a>
-  <a href="#gallery" data-target="gallery"><span class="bar"></span><span class="num">06</span></a>
-  <a href="#fan" data-target="fan"><span class="bar"></span><span class="num">07</span></a>
-  <a href="#vip" data-target="vip"><span class="bar"></span><span class="num">08</span></a>
-  <a href="#contact" data-target="contact"><span class="bar"></span><span class="num">09</span></a>
+  <a href="#creer" data-target="creer"><span class="bar"></span><span class="num">05</span></a>
+  <a href="#clip" data-target="clip"><span class="bar"></span><span class="num">06</span></a>
+  <a href="#gallery" data-target="gallery"><span class="bar"></span><span class="num">07</span></a>
+  <a href="#fan" data-target="fan"><span class="bar"></span><span class="num">08</span></a>
+  <a href="#fonds" data-target="fonds"><span class="bar"></span><span class="num">09</span></a>
+  <a href="#vip" data-target="vip"><span class="bar"></span><span class="num">10</span></a>
+  <a href="#contact" data-target="contact"><span class="bar"></span><span class="num">11</span></a>
 </div>
 
 <div class="hero" id="hero">
@@ -803,6 +924,8 @@
           <div class="cell"><div class="n" id="cdMins">--</div><div class="l">minutes</div></div>
           <div class="cell"><div class="n" id="cdSecs">--</div><div class="l">secondes</div></div>
         </div>
+        <p class="premiere-note" id="premiereNote">Le 11 décembre à minuit, la première écoute s'ouvre ici.</p>
+        <button type="button" class="btn-premiere" id="premiereBtn" hidden><span aria-hidden="true">▶</span> Lancer la première écoute</button>
         <a class="btn-presave js-ete-link" href="https://instagram.com/onlyjaybabyoff" target="_blank" rel="noopener"><span class="js-presave-long">Suivre sur Instagram</span><span class="arrow">→</span></a>
         <div class="presave-meta" id="presaveMeta">Le pré-save ouvre très bientôt.</div>
       </div>
@@ -927,8 +1050,45 @@
   </div>
 </section>
 
-<section id="clip" class="reveal">
+<section id="creer" class="reveal">
   <div class="section-index">05</div>
+  <div class="wrap section-inner">
+    <div class="kit-head">
+      <div class="kicker">Kit pour créer</div>
+      <h2>Fais<br><em>ta version.</em></h2>
+      <p>Une boucle instrumentale, la voix seule du refrain et le refrain prêt pour tes vidéos. Télécharge, crée, poste. Les règles sont juste en dessous.</p>
+    </div>
+    <div class="kit-grid" id="kitGrid"></div>
+    <div class="kit-rules">
+      <div>
+        <div class="kr-title ok">Tu peux</div>
+        <ul>
+          <li>l'utiliser dans tes TikToks, Reels et Shorts ;</li>
+          <li>faire un remix, un edit ou une reprise et le poster gratuitement (TikTok, Instagram, YouTube, SoundCloud) ;</li>
+          <li>le jouer en DJ set.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="kr-title">Pense à</div>
+        <ul>
+          <li>créditer « son : onlyjaybaby – le titre » ;</li>
+          <li>taguer @onlyjaybabyoff : les meilleures versions seront repostées.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="kr-title no">Pas sans accord</div>
+        <ul>
+          <li>sortir ta version sur Spotify, Apple Music, Deezer ou une autre plateforme ;</li>
+          <li>la vendre, ou la déclarer dans Content ID ou une société de droits.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="privacy-note">Les fichiers se téléchargent directement, sans inscription ni e-mail. Pour sortir ton remix officiellement, écris via le <a href="#contact">formulaire de contact</a>.</p>
+  </div>
+</section>
+
+<section id="clip" class="reveal">
+  <div class="section-index">06</div>
   <div class="wrap section-inner">
     <div class="kicker" style="text-align:center;">En images</div>
     <div class="clip-pair">
@@ -941,7 +1101,7 @@
 </section>
 
 <section id="gallery" class="reveal">
-  <div class="section-index">06</div>
+  <div class="section-index">07</div>
   <div class="wrap section-inner">
     <div class="kicker" style="text-align:center; margin-bottom:40px;">Galerie</div>
     <div class="gallery-grid">
@@ -952,7 +1112,7 @@
 </section>
 
 <section id="fan" class="reveal">
-  <div class="section-index">07</div>
+  <div class="section-index">08</div>
   <div class="wrap section-inner">
     <div class="fan-grid">
       <div>
@@ -979,8 +1139,29 @@
   </div>
 </section>
 
+<section id="fonds" class="reveal">
+  <div class="section-index">09</div>
+  <div class="wrap section-inner">
+    <div class="split fonds-split">
+      <div>
+        <div class="kicker">Fonds d'écran</div>
+        <h2>Ton téléphone,<br><em>version Allieur.</em></h2>
+        <p>Trois fonds d'écran exclusifs au format téléphone : Allieur de jour, Allieur de nuit et Rêve. Ils s'ouvrent avec un code caché sur le site.</p>
+        <p class="fonds-hint">Indice : il t'attend à la sortie. Gagne la partie de la <a href="./?jeu">borne d'arcade</a> pour le trouver.</p>
+        <form class="field-row" id="fondsForm">
+          <input type="text" id="fondsCode" maxlength="24" placeholder="Le code" autocomplete="off" autocapitalize="characters" aria-label="Code des fonds d'écran" required>
+          <button type="submit" class="btn-ghost">Débloquer</button>
+        </form>
+        <div class="vip-msg" id="fondsMsg" aria-live="polite"></div>
+        <p class="privacy-note">Le code est vérifié sur ton appareil : rien n'est envoyé.</p>
+      </div>
+      <div class="fonds-grid" id="fondsGrid"></div>
+    </div>
+  </div>
+</section>
+
 <section id="vip" class="reveal vip">
-  <div class="section-index">08</div>
+  <div class="section-index">10</div>
   <div class="wrap section-inner">
     <div class="vip-head">
       <div class="kicker" style="font-size:13px; color:var(--gold); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:20px;" id="vipKicker">Espace VIP — verrouillé</div>
@@ -1041,7 +1222,7 @@
 </section>
 
 <section id="contact" class="reveal">
-  <div class="section-index">09</div>
+  <div class="section-index">11</div>
   <div class="wrap section-inner">
     <div class="split">
       <div>
@@ -1070,7 +1251,7 @@
         <a href="mailto:onlyjaybabyoff@gmail.com">Contact / Booking</a>
       </div>
     </div>
-    <div class="foot-note">© 2026 onlyjaybaby — Tous droits réservés.<br><span class="foot-privacy">Confidentialité : pas de cookies ni de statistiques. Le thème choisi, le prénom de ta carte de fan et le code VIP restent sur ton appareil. Les polices sont chargées depuis Google Fonts.</span></div>
+    <div class="foot-note">© 2026 onlyjaybaby — Tous droits réservés.<br><span class="foot-privacy">Confidentialité : pas de cookies ni de statistiques. Le thème choisi, le prénom de ta carte de fan, le code VIP et celui des fonds d'écran restent sur ton appareil. Les polices sont chargées depuis Google Fonts.</span></div>
   </footer>
 </div>
 
@@ -2743,6 +2924,227 @@ var ETE = { date: new Date(2026, 11, 11, 0, 0, 0).getTime(), url: 'https://distr
     lance();
   });
   layout();
+})();
+</script>
+<script>
+// ===== Pour les fans : première écoute, kit pour créer, fonds d'écran =====
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var now = function(){ return Date.now(); };
+  var sortie = function(){ return now() >= ETE.date; };
+  var fmt = function(s){ s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + s % 60; };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // un seul son à la fois sur toute la page
+  document.addEventListener('play', function(e){
+    if(e.target.tagName !== 'AUDIO' && !(e.target.tagName === 'VIDEO' && !e.target.muted)) return;
+    document.querySelectorAll('audio, video').forEach(function(m){ if(m !== e.target && !m.paused && (m.tagName === 'AUDIO' || !m.muted)) m.pause(); });
+  }, true);
+
+  // ---------- PREMIÈRE ÉCOUTE ----------
+  // Le mot d'onlyjaybaby : si le fichier MOT_VIDEO existe sur le site, la vidéo remplace ce texte.
+  var PREMIERE = {
+    audio: 'extrait-allieur.mp3',
+    jours: 14,                       // le bouton « première écoute » reste 14 jours après la sortie
+    MOT_VIDEO: 'allieur-mot.mp4',
+    mot: "Merci d'être là dès la sortie. Écoute Allieur en entier, et dis-moi en story où il t'emmène."
+  };
+  var P = $('premiere'), btn = $('premiereBtn'), note = $('premiereNote');
+  var au = $('prAudio'), num = $('prNum'), bar = $('prBar'), time = $('prTime'), vid = $('prVideo'), quote = $('prQuote');
+  var timers = [], lastFocus = null, motPret = null;
+  function fenetre(){ return sortie() && now() < ETE.date + PREMIERE.jours * 864e5; }
+  function majBouton(){
+    if(!btn) return;
+    var on = fenetre();
+    btn.hidden = !on;
+    if(note) note.hidden = sortie();
+  }
+  majBouton();
+  // le compte à rebours de la page bascule tout seul à minuit
+  var chk = setInterval(function(){ if(sortie()){ majBouton(); clearInterval(chk); } }, 1000);
+
+  function clear(){ timers.forEach(clearTimeout); timers = []; }
+  function etape(s){ P.setAttribute('data-step', s); var f = P.querySelector('.pr-' + s + ' .pr-skip, .pr-' + s + ' .pr-next, .pr-' + s + ' .pr-main') || $('prClose'); setTimeout(function(){ try{ f.focus({preventScroll:true}); }catch(e){} }, 60); }
+  function charge(v){ if(v && !v.src && v.getAttribute('data-src')){ v.src = v.getAttribute('data-src'); } }
+  function verifieMot(){
+    if(motPret) return motPret;
+    motPret = fetch(PREMIERE.MOT_VIDEO, {method:'HEAD', cache:'no-store'}).then(function(r){ return r.ok; }).catch(function(){ return false; });
+    return motPret;
+  }
+  // débloque le son pendant le geste (Safari), avant le compte à rebours
+  function debloque(){
+    au.src = PREMIERE.audio; au.muted = true;
+    var p = au.play(); if(p && p.then) p.then(function(){ au.pause(); au.currentTime = 0; au.muted = false; }).catch(function(){ au.muted = false; });
+    else au.muted = false;
+  }
+  function compte(){
+    clear(); etape('count'); au.pause(); au.currentTime = 0;
+    var n = 3;
+    (function pas(){
+      if(n === 0){ ecoute(); return; }
+      num.textContent = n; num.classList.remove('go'); void num.offsetWidth; num.classList.add('go');
+      n--; timers.push(setTimeout(pas, reduce ? 700 : 900));
+    })();
+  }
+  function ecoute(){
+    etape('listen'); au.muted = false; au.currentTime = 0;
+    var p = au.play(); if(p && p.catch) p.catch(function(){ time.textContent = 'Touche l\'écran pour lancer le son'; P.addEventListener('click', function un(){ P.removeEventListener('click', un); au.play(); }); });
+  }
+  au.addEventListener('timeupdate', function(){
+    var d = au.duration || 30; bar.style.width = (au.currentTime / d * 100) + '%'; time.textContent = fmt(au.currentTime) + ' / ' + fmt(d);
+  });
+  au.addEventListener('ended', function(){ if(P.getAttribute('data-step') === 'listen') mot(); });
+  function mot(){
+    au.pause(); etape('mot');
+    verifieMot().then(function(ok){
+      if(ok){ vid.hidden = false; quote.hidden = true; if(!vid.src) vid.src = PREMIERE.MOT_VIDEO; var p = vid.play(); if(p && p.catch) p.catch(function(){}); }
+      else { vid.hidden = true; quote.hidden = false; quote.innerHTML = ''; quote.appendChild(document.createTextNode('«\u00a0' + PREMIERE.mot.replace(/ (\S+)$/, '\u00a0$1') + '\u00a0»')); var c = document.createElement('cite'); c.textContent = 'onlyjaybaby'; quote.appendChild(c); }
+    });
+  }
+  vid.addEventListener('ended', function(){ if(P.getAttribute('data-step') === 'mot') etape('fin'); });
+  function ouvre(){
+    if(!P || !fenetre()) return;
+    lastFocus = document.activeElement;
+    debloque();
+    P.hidden = false; document.documentElement.style.overflow = 'hidden';
+    P.querySelectorAll('video[data-src]').forEach(charge);
+    P.querySelectorAll('video[data-src]').forEach(function(v){ var p = v.play(); if(p && p.catch) p.catch(function(){}); });
+    verifieMot();
+    compte();
+  }
+  function ferme(){
+    clear(); au.pause(); vid.pause();
+    P.querySelectorAll('video').forEach(function(v){ v.pause(); });
+    P.hidden = true; document.documentElement.style.overflow = '';
+    if(lastFocus && lastFocus.focus) try{ lastFocus.focus({preventScroll:true}); }catch(e){}
+  }
+  if(P){
+    if(btn) btn.addEventListener('click', ouvre);
+    $('prClose').addEventListener('click', ferme);
+    P.addEventListener('click', function(e){
+      var b = e.target.closest('[data-go]');
+      if(b){ var g = b.getAttribute('data-go'); if(g === 'mot') mot(); else if(g === 'fin'){ vid.pause(); etape('fin'); } else if(g === 'count'){ debloque(); compte(); } return; }
+      var a = e.target.closest('a[data-close]');
+      if(a){ if(a.hasAttribute('data-fonds')) try{ localStorage.setItem('ojb-fonds-code', 'PORTIQUE'); }catch(err){} ferme(); if(a.hasAttribute('data-fonds')) window.dispatchEvent(new CustomEvent('ojb:fonds')); }
+    });
+    document.addEventListener('keydown', function(e){
+      if(P.hidden) return;
+      if(e.key === 'Escape') ferme();
+      if(e.key === 'Tab'){ var f = [].filter.call(P.querySelectorAll('button, a[href], video[controls]'), function(x){ return x.offsetParent !== null; }); if(!f.length) return; var i = f.indexOf(document.activeElement); if(e.shiftKey && i <= 0){ e.preventDefault(); f[f.length - 1].focus(); } else if(!e.shiftKey && i === f.length - 1){ e.preventDefault(); f[0].focus(); } }
+    });
+    window.addEventListener('ojb:premiere', ouvre);
+  }
+  window.ojbPremiere = ouvre;
+
+  // ---------- KIT POUR CRÉER ----------
+  var KIT = [
+    {titre:'Allieur', cover:'allieur-cover.jpg', bpm:116, ton:'Mi mineur', mesures:8, release:ETE.date, nom:'allieur', fichiers:[
+      ['allieur-boucle-instru-116bpm.wav', 'Boucle instrumentale', 'WAV · 8 mesures, en boucle parfaite'],
+      ['allieur-voix-refrain-116bpm.wav', 'Voix seule du refrain', 'WAV · calée sur la boucle'],
+      ['allieur-refrain-pour-tes-videos.mp3', 'Le refrain pour tes vidéos', 'MP3 · 18 s']]},
+    {titre:'Rêve', cover:'reve-cover.jpg', bpm:149, ton:'Sol mineur', mesures:8, nom:'reve', fichiers:[
+      ['reve-boucle-instru-149bpm.wav', 'Boucle instrumentale', 'WAV · 8 mesures, en boucle parfaite'],
+      ['reve-voix-refrain-149bpm.wav', 'Voix seule du refrain', 'WAV · « Debout, debout »'],
+      ['reve-refrain-pour-tes-videos.mp3', 'Le refrain pour tes vidéos', 'MP3 · 19 s']]}
+  ];
+  var grid = $('kitGrid');
+  if(grid){
+    var ecouteur = new Audio(); ecouteur.preload = 'none'; var enCours = null;
+    var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>', PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+    function etat(b, on){ b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.innerHTML = on ? PAUSE : PLAY; }
+    ecouteur.addEventListener('ended', function(){ if(enCours){ etat(enCours, false); enCours = null; } });
+    ecouteur.addEventListener('pause', function(){ if(enCours && ecouteur.paused){ etat(enCours, false); } });
+    ecouteur.addEventListener('play', function(){ if(enCours) etat(enCours, true); });
+    document.body.appendChild(ecouteur); ecouteur.hidden = true;
+    var ordre = KIT.slice(); if(!sortie()) ordre.reverse();
+    ordre.forEach(function(k){
+      var dispo = !k.release || sortie();
+      var c = document.createElement('article'); c.className = 'kit-card';
+      c.innerHTML = '<div class="kit-top"><img alt="" width="72" height="72"><div><div class="kit-name"></div><div class="kit-meta"></div></div></div>';
+      c.querySelector('img').src = k.cover; c.querySelector('.kit-name').textContent = k.titre;
+      c.querySelector('.kit-meta').textContent = k.bpm + ' BPM · ' + k.ton + ' · ' + k.mesures + ' mesures';
+      if(dispo){
+        var ul = document.createElement('ul'); ul.className = 'kit-files';
+        k.fichiers.forEach(function(f){
+          var li = document.createElement('li'); li.className = 'kit-file';
+          li.innerHTML = '<button type="button" class="kit-play" aria-pressed="false"></button><span class="kit-fname"></span><a class="kit-dl">Télécharger</a>';
+          var b = li.querySelector('.kit-play'); etat(b, false); b.setAttribute('aria-label', 'Écouter : ' + f[1] + ' de ' + k.titre);
+          var nm = li.querySelector('.kit-fname'); nm.textContent = f[1]; var sub = document.createElement('span'); sub.className = 'kit-fsub'; sub.textContent = f[2]; nm.appendChild(sub);
+          var a = li.querySelector('.kit-dl'); a.href = 'kit/' + f[0]; a.setAttribute('download', 'onlyjaybaby-' + f[0]); a.setAttribute('aria-label', 'Télécharger : ' + f[1] + ' de ' + k.titre);
+          b.addEventListener('click', function(){
+            if(enCours === b && !ecouteur.paused){ ecouteur.pause(); return; }
+            if(enCours) etat(enCours, false);
+            enCours = b; ecouteur.src = 'kit/' + f[0]; ecouteur.loop = /boucle|voix/.test(f[0]);
+            var p = ecouteur.play(); if(p && p.catch) p.catch(function(){ etat(b, false); });
+          });
+          ul.appendChild(li);
+        });
+        c.appendChild(ul);
+      } else {
+        var s = document.createElement('p'); s.className = 'kit-soon';
+        s.innerHTML = 'La boucle, la voix seule et le refrain arrivent <strong>le 11 décembre</strong>, avec la sortie. En attendant, fais le <a class="js-ete-link" target="_blank" rel="noopener">pré-save</a>.';
+        s.querySelector('a').href = ETE.link();
+        c.appendChild(s);
+      }
+      grid.appendChild(c);
+    });
+  }
+
+  // ---------- FONDS D'ÉCRAN ----------
+  var FONDS = [['allieur-jour', 'Allieur · jour'], ['allieur-nuit', 'Allieur · nuit'], ['reve', 'Rêve']];
+  var HASH = 'fc4a091a8c5f08295565f9bc3a24e88a59fb52df68af753cdc3aa2714b7305da';
+  var fg = $('fondsGrid'), ff = $('fondsForm'), fc = $('fondsCode'), fm = $('fondsMsg');
+  function sha(s){
+    if(!(window.crypto && crypto.subtle && window.TextEncoder)) return Promise.reject();
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(b){ return [].map.call(new Uint8Array(b), function(x){ return (x < 16 ? '0' : '') + x.toString(16); }).join(''); });
+  }
+  function norm(s){ return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/gi, '').toUpperCase(); }
+  function verrou(){
+    if(!fg) return; fg.innerHTML = '';
+    FONDS.forEach(function(f, i){
+      var fig = document.createElement('figure'); fig.className = 'fonds-item';
+      fig.innerHTML = '<div class="fi-img"><img alt="" loading="lazy" width="240" height="520"><span class="fi-lock">Verrouillé</span></div><figcaption></figcaption>';
+      fig.querySelector('img').src = 'fonds/apercu-' + (i + 1) + '.jpg'; fig.querySelector('figcaption').textContent = f[1];
+      fg.appendChild(fig);
+    });
+  }
+  function ouvreFonds(code, dire){
+    return Promise.all(FONDS.map(function(f){ return sha(code + '|' + f[0]); })).then(function(hs){
+      fg.innerHTML = '';
+      FONDS.forEach(function(f, i){
+        var src = 'fonds/' + hs[i].slice(0, 16) + '.jpg';
+        var fig = document.createElement('figure'); fig.className = 'fonds-item';
+        fig.innerHTML = '<a class="fi-img" target="_blank" rel="noopener"><img loading="lazy" width="1290" height="2796"></a><figcaption><span></span><a>Télécharger</a></figcaption>';
+        var im = fig.querySelector('img'); im.src = src; im.alt = 'Fond d\'écran ' + f[1];
+        fig.querySelector('.fi-img').href = src;
+        fig.querySelector('figcaption span').textContent = f[1];
+        var dl = fig.querySelector('figcaption a'); dl.href = src; dl.setAttribute('download', 'onlyjaybaby-fond-' + f[0] + '.jpg'); dl.setAttribute('aria-label', 'Télécharger le fond d\'écran ' + f[1]);
+        fg.appendChild(fig);
+      });
+      var tip = document.createElement('p'); tip.className = 'fonds-tip';
+      tip.textContent = 'Sur téléphone : touche une image pour l\'ouvrir en grand, fais un appui long puis « Ajouter à Photos » (ou « Télécharger l\'image »), et choisis-la comme fond d\'écran dans les réglages.';
+      fg.appendChild(tip);
+      if(ff) ff.style.display = 'none';
+      var hint = document.querySelector('#fonds .fonds-hint'); if(hint) hint.style.display = 'none';
+      if(fm) fm.textContent = dire || 'Débloqué. Les fonds d\'écran sont à toi.';
+      try{ localStorage.setItem('ojb-fonds-code', code); }catch(e){}
+    });
+  }
+  function essaie(brut, dire){
+    var code = norm(brut);
+    return sha('ojb|' + code).then(function(h){ if(h === HASH){ return ouvreFonds(code, dire).then(function(){ return true; }); } return false; });
+  }
+  if(fg){
+    verrou();
+    var garde = null; try{ garde = localStorage.getItem('ojb-fonds-code'); }catch(e){}
+    if(garde) essaie(garde, 'Ton code est gardé sur cet appareil : les fonds d\'écran sont débloqués.').catch(function(){});
+    if(ff) ff.addEventListener('submit', function(e){
+      e.preventDefault();
+      essaie(fc.value).then(function(ok){ if(!ok){ fm.textContent = 'Ce n\'est pas le bon code. Il t\'attend à la sortie…'; fc.select(); } })
+        .catch(function(){ fm.textContent = 'Ton navigateur ne peut pas vérifier le code. Essaie avec un navigateur à jour.'; });
+    });
+    window.addEventListener('ojb:fonds', function(){ essaie('PORTIQUE', 'Code PORTIQUE appliqué : les fonds d\'écran sont à toi.').catch(function(){}); });
+  }
 })();
 </script>
 <script src="arcade.js" defer></script>
