@@ -217,6 +217,16 @@ html.arcade-on .arcade{
 .ac-coin::after{ content:""; position:absolute; left:28%; right:28%; bottom:14%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle, #ff9d4d, #b5560e); box-shadow:0 0 8px rgba(242,140,40,.7); }
 .ac-base .ac-labels{ grid-template-columns:repeat(4, auto); justify-content:space-between; padding:0; }
 
+.ac-exit{ flex:none; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; }
+.ac-listen{
+  cursor:pointer; border:0; border-radius:999px; padding:12px 24px;
+  font:800 13px 'Manrope', sans-serif; letter-spacing:.12em; text-transform:uppercase; color:#173a0c;
+  background:radial-gradient(circle at 40% 30%, #f1ffd0, #b8f04a 55%, #8fd12e 100%);
+  box-shadow:0 0 26px rgba(170,255,80,.45), 0 3px 0 #4d7d1a;
+}
+.ac-listen:hover{ box-shadow:0 0 34px rgba(170,255,80,.7), 0 3px 0 #4d7d1a; }
+.ac-listen:active{ transform:translateY(2px); box-shadow:0 0 26px rgba(170,255,80,.45), 0 1px 0 #4d7d1a; }
+.ac-listen:focus-visible{ outline:2px solid #eaffd6; outline-offset:3px; }
 .ac-skip{
   flex:none; cursor:pointer;
   font:700 12px 'Manrope', sans-serif; letter-spacing:.14em; text-transform:uppercase;
@@ -228,7 +238,9 @@ html.arcade-on .arcade{
 
 /* téléphone : borne plus haute, flèche sous le titre */
 @media (max-aspect-ratio: 3/4){
-  .ac-cab{ --w:90vw; height:min(calc(100svh - 96px), calc(var(--w) * 1.85)); }
+  .ac-cab{ --w:90vw; height:min(calc(100svh - 100px), calc(var(--w) * 1.85)); }
+  .ac-long{ display:none; }
+  .ac-listen, .ac-skip{ padding:11px 16px; font-size:12px; }
   .ac-title{ flex-direction:column; align-items:flex-start; justify-content:center; gap:7%; padding:0 10%; }
   .ac-title h1{ font-size:calc(var(--w) * .16); }
   .ac-title svg{ width:38%; max-width:none; }

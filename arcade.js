@@ -10,7 +10,7 @@
 
   var $ = function(id){ return document.getElementById(id); };
   var cab = $('acCab'), scr = $('acScreen'), cv = $('acCanvas'), ctx = cv.getContext('2d');
-  var msg = $('acMsg'), btnStart = $('acStart'), btnSkip = $('acSkip'), stL = $('acLeft'), stR = $('acRight'), btnSnd = $('acSnd');
+  var msg = $('acMsg'), btnStart = $('acStart'), btnSkip = $('acSkip'), btnListen = $('acListen'), stL = $('acLeft'), stR = $('acRight'), btnSnd = $('acSnd');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var tactile = window.matchMedia && matchMedia('(pointer: coarse)').matches;
 
@@ -324,7 +324,12 @@
   stL.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); bouge(-1); } });
   stR.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); bouge(1); } });
   btnStart.addEventListener('click', function(e){ e.stopPropagation(); if(state === 'win') entrer(); else demarrer(); });
-  btnSkip.addEventListener('click', entrer);
+  btnSkip.addEventListener('click', function(){ entrer(); });
+  // « Écouter maintenant » : l'extrait du dernier titre part tout de suite (dans le clic, pour que le navigateur l'autorise), puis on arrive sur le lecteur
+  btnListen.addEventListener('click', function(){
+    try{ window.dispatchEvent(new CustomEvent('ojb:ecouter')); }catch(e){}
+    entrer('ecoute');
+  });
   function clavier(e){
     if(parti) return;
     var k = e.key;
@@ -336,7 +341,7 @@
   window.addEventListener('keydown', clavier);
 
   // ---------- sortie vers le site ----------
-  function entrer(){
+  function entrer(dest){
     if(parti) return;
     clearTimeout(autoT);
     parti = true;
@@ -350,7 +355,8 @@
       if(A.parentNode) A.parentNode.removeChild(A);
       document.body.classList.add('hero-in');
       try{ if(AC) AC.close(); }catch(e){}
-      var h = document.getElementById('hero'); if(h) h.scrollIntoView({block:'start'});
+      var h = document.getElementById(dest === 'ecoute' ? 'ecoute' : 'hero');
+      if(h) h.scrollIntoView({block:'start', behavior:dest === 'ecoute' && !reduce ? 'smooth' : 'auto'});
     }
     if(reduce){ A.classList.add('ac-out'); setTimeout(fini, 450); return; }
     // on plonge dans l'écran
@@ -365,5 +371,5 @@
 
   if(document.fonts && document.fonts.load){ document.fonts.load('40px Anton').then(function(){ if(!raf) draw(); }, function(){}); }
   raf = requestAnimationFrame(function(n){ last = n; step(n); });
-  setTimeout(function(){ try{ btnStart.focus({preventScroll:true}); }catch(e){} }, 300);
+  setTimeout(function(){ try{ btnListen.focus({preventScroll:true}); }catch(e){} }, 300);
 })();

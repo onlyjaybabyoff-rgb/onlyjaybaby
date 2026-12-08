@@ -600,6 +600,62 @@
   .vip-track audio{ width:100%; max-width:440px; display:block; }
   .vip-track .vt-msg{ font-size:13px; color:var(--smoke); min-height:18px; }
 </style>
+<style>
+  /* ÉCOUTE : lecteur, plateformes, infos des titres, « Où écouter », confidentialité */
+  .hero-listen{ font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--cream); border-bottom:1px solid var(--hairline); padding-bottom:4px; }
+  .hero-listen:hover{ color:var(--gold-bright); border-color:var(--gold); }
+  .bar-time{ flex:0 0 auto; margin-left:auto; font-size:12px; font-variant-numeric:tabular-nums; color:var(--smoke); }
+  .bar-seek{ position:absolute; left:62px; right:12px; bottom:0; height:14px; margin:0; background:transparent; -webkit-appearance:none; appearance:none; cursor:pointer; --p:0%; }
+  .bar-seek::-webkit-slider-runnable-track{ height:3px; border-radius:3px; background:linear-gradient(var(--gold-bright), var(--gold-bright)) 0 0 / var(--p) 100% no-repeat, rgba(255,255,255,.16); }
+  .bar-seek::-moz-range-track{ height:3px; border-radius:3px; background:rgba(255,255,255,.16); }
+  .bar-seek::-moz-range-progress{ height:3px; border-radius:3px; background:var(--gold-bright); }
+  .bar-seek::-webkit-slider-thumb{ -webkit-appearance:none; width:12px; height:12px; margin-top:-4.5px; border-radius:50%; background:var(--gold-bright); border:0; }
+  .bar-seek::-moz-range-thumb{ width:12px; height:12px; border-radius:50%; background:var(--gold-bright); border:0; }
+  .bar-seek:disabled{ opacity:.3; cursor:default; }
+  .bar-seek:focus-visible{ outline:2px solid var(--gold-bright); outline-offset:2px; }
+  .bar-now{ padding-bottom:14px; }
+  .discs-platforms{ align-items:center; gap:10px; }
+  .discs-platforms .dp-label{ font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--smoke); margin-right:4px; }
+  .discs-platforms a{ padding:9px 16px; border:1px solid var(--hairline); border-radius:999px; color:var(--cream); font-size:13px; transition:border-color .2s ease, color .2s ease; }
+  .discs-platforms a:hover{ border-color:var(--gold); color:var(--gold-bright); }
+  .disc-info{ max-width:760px; margin:30px auto 0; display:grid; grid-template-columns:1.35fr 1fr; gap:34px; padding:26px 28px; border:1px solid var(--hairline); border-radius:22px; background:rgba(8,6,5,.55); text-align:left; }
+  .di-kicker{ font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+  .di-kicker span{ text-transform:none; letter-spacing:0; }
+  .disc-info p{ margin:0 0 16px; font-size:15px; line-height:1.6; color:var(--cream); }
+  .disc-info .di-note{ font-size:13px; color:var(--smoke); margin:10px 0 0; }
+  .di-credits{ display:grid; grid-template-columns:auto 1fr; gap:6px 16px; margin:0; font-size:13px; }
+  .di-credits dt{ color:var(--smoke); }
+  .di-credits dd{ margin:0; color:var(--cream); }
+  .di-lyrics blockquote{ margin:0; font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1.25; color:var(--gold-bright); }
+  @media (max-width:700px){ .disc-info{ grid-template-columns:1fr; gap:22px; padding:22px; } }
+  @media (max-width:620px){ .bar-time{ font-size:11px; } }
+  .listen-split{ align-items:start; }
+  .artist-links{ display:flex; flex-wrap:wrap; gap:10px; margin:26px 0 22px; }
+  .al-btn{ padding:13px 20px; border:1px solid var(--hairline); border-radius:2px; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--cream); transition:border-color .2s ease, background .2s ease; }
+  .al-btn:hover{ border-color:var(--gold); }
+  .al-main{ background:var(--gold-bright); border-color:var(--gold-bright); color:var(--bg); }
+  .al-main:hover{ background:var(--cream); }
+  .follow-box{ padding:22px 24px; border:1px solid var(--hairline); border-radius:18px; }
+  .fb-title{ font-family:var(--font-display); font-size:22px; margin-bottom:12px; }
+  .follow-box ol{ margin:0; padding-left:20px; display:grid; gap:10px; font-size:14px; line-height:1.55; color:var(--smoke); }
+  .follow-box strong{ color:var(--cream); font-weight:700; }
+  .follow-box a{ color:var(--gold-bright); border-bottom:1px solid var(--hairline); white-space:nowrap; }
+  .privacy-note, .split p.privacy-note, .vip-head p.privacy-note{ font-size:12px; line-height:1.5; color:var(--smoke-dim); margin:14px 0 0; max-width:60ch; }
+  .foot-privacy{ display:inline-block; margin-top:8px; }
+  .disco-list{ list-style:none; margin:0; padding:0; border-top:1px solid var(--hairline); }
+  .disco-row{ display:grid; grid-template-columns:56px 1fr auto; gap:16px; align-items:center; padding:14px 0; border-bottom:1px solid var(--hairline); }
+  .disco-row img{ width:56px; height:56px; border-radius:8px; object-fit:cover; display:block; }
+  .dr-title{ font-family:var(--font-display); font-size:19px; line-height:1.2; }
+  .dr-meta{ font-size:12px; color:var(--smoke); margin-top:2px; }
+  .dr-links{ display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:6px; }
+  .dr-links a{ font-size:12px; color:var(--gold); border-bottom:1px solid var(--hairline); }
+  .dr-links a:hover{ color:var(--gold-bright); }
+  .dr-play{ width:44px; height:44px; border-radius:50%; border:1px solid var(--gold); background:transparent; color:var(--gold-bright); display:grid; place-items:center; cursor:pointer; transition:background .2s ease, color .2s ease; }
+  .dr-play svg{ width:18px; height:18px; fill:currentColor; }
+  .dr-play:hover, .dr-play.on{ background:var(--gold-bright); color:var(--bg); }
+  .dr-play:disabled{ width:auto; padding:0 12px; border-radius:999px; font-size:11px; font-weight:800; letter-spacing:.04em; color:var(--smoke); border-color:var(--hairline); background:transparent; cursor:default; }
+  .dr-play:focus-visible, .al-btn:focus-visible, .hero-listen:focus-visible{ outline:2px solid var(--gold-bright); outline-offset:3px; }
+</style>
 </head>
 <body>
 
@@ -645,7 +701,10 @@
       <span class="ac-coin" aria-hidden="true"></span>
     </div>
   </div>
-  <button type="button" class="ac-skip" id="acSkip">Passer · entrer sur le site →</button>
+  <div class="ac-exit">
+    <button type="button" class="ac-listen" id="acListen"><span aria-hidden="true">▶</span> Écouter maintenant</button>
+    <button type="button" class="ac-skip" id="acSkip">Passer<span class="ac-long"> · entrer sur le site</span> →</button>
+  </div>
 </div>
 
 <svg class="grain" width="100%" height="100%">
@@ -676,6 +735,7 @@
     <li><a href="#presave" class="fs-link">Allieur</a></li>
     <li><a href="#about" class="fs-link">Artiste</a></li>
     <li><a href="#ecoute" class="fs-link">Écouter</a></li>
+    <li><a href="#suivre" class="fs-link">Où écouter</a></li>
     <li><a href="#clip" class="fs-link">Clip</a></li>
     <li><a href="#gallery" class="fs-link">Galerie</a></li>
     <li><a href="#fan" class="fs-link">Pour toi</a></li>
@@ -697,11 +757,12 @@
   <a href="#presave" data-target="presave"><span class="bar"></span><span class="num">01</span></a>
   <a href="#about" data-target="about"><span class="bar"></span><span class="num">02</span></a>
   <a href="#ecoute" data-target="ecoute"><span class="bar"></span><span class="num">03</span></a>
-  <a href="#clip" data-target="clip"><span class="bar"></span><span class="num">04</span></a>
-  <a href="#gallery" data-target="gallery"><span class="bar"></span><span class="num">05</span></a>
-  <a href="#fan" data-target="fan"><span class="bar"></span><span class="num">06</span></a>
-  <a href="#vip" data-target="vip"><span class="bar"></span><span class="num">07</span></a>
-  <a href="#contact" data-target="contact"><span class="bar"></span><span class="num">08</span></a>
+  <a href="#suivre" data-target="suivre"><span class="bar"></span><span class="num">04</span></a>
+  <a href="#clip" data-target="clip"><span class="bar"></span><span class="num">05</span></a>
+  <a href="#gallery" data-target="gallery"><span class="bar"></span><span class="num">06</span></a>
+  <a href="#fan" data-target="fan"><span class="bar"></span><span class="num">07</span></a>
+  <a href="#vip" data-target="vip"><span class="bar"></span><span class="num">08</span></a>
+  <a href="#contact" data-target="contact"><span class="bar"></span><span class="num">09</span></a>
 </div>
 
 <div class="hero" id="hero">
@@ -714,6 +775,7 @@
     <div class="hero-tag">onlyjaybaby — nouveau single</div>
     <div class="hero-cta">
       <a class="btn-presave js-ete-link" href="https://instagram.com/onlyjaybabyoff" target="_blank" rel="noopener"><span class="js-presave-long">Suivre sur Instagram</span><span class="arrow">→</span></a>
+      <a class="hero-listen" href="#ecoute">▶ Écouter les sorties</a>
       <div class="hero-date" id="heroDate">Sortie le 11 décembre 2026</div>
     </div>
   </div>
@@ -804,26 +866,69 @@
         <span class="disc-title">Allieur</span><span class="disc-sub">Le 11 décembre 2026</span>
       </button>
     </div>
-    <div class="discs-bar" role="group" aria-label="Lecteur">
+    <div class="discs-bar" role="group" aria-label="Lecteur d'extraits">
       <div class="bar-ctrl">
         <button type="button" class="bar-btn" id="discPrev" aria-label="Titre précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6v12L3 12zM21 6v12l-8-6z"/></svg></button>
         <button type="button" class="bar-btn bar-play" id="discPlay" aria-label="Écouter l'extrait"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="discPlayIcon" d="M7 5v14l12-7z"/></svg></button>
         <button type="button" class="bar-btn" id="discNext" aria-label="Titre suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6v12l8-6zM13 6v12l8-6z"/></svg></button>
       </div>
       <div class="bar-now">
-        <img id="discNowImg" src="making-peace-cover.jpg" alt="" width="44" height="44">
-        <div class="bar-txt"><span id="discNowTitle">Making peace</span><span id="discNowSub">onlyjaybaby</span></div>
-        <div class="bar-prog"><span id="discProg"></span></div>
+        <img id="discNowImg" src="reve-cover.jpg" alt="" width="44" height="44">
+        <div class="bar-txt"><span id="discNowTitle">Rêve</span><span id="discNowSub" aria-live="polite">onlyjaybaby · extrait de 30 s</span></div>
+        <span class="bar-time" id="discTime">0:00 / 0:30</span>
+        <input type="range" class="bar-seek" id="discSeek" min="0" max="1000" step="1" value="0" aria-label="Position dans l'extrait">
       </div>
-      <a class="bar-link" id="discLink" href="https://distrokid.com/hyperfollow/onlyjaybaby/making-peace" target="_blank" rel="noopener">Écouter →</a>
+      <a class="bar-link" id="discLink" href="https://distrokid.com/hyperfollow/onlyjaybaby/rve" target="_blank" rel="noopener">Écouter en entier →</a>
     </div>
     <div class="discs-platforms" id="discPlatforms"></div>
+    <div class="disc-info" id="discInfo">
+      <div>
+        <div class="di-kicker">L'histoire de <span id="diTitle"></span></div>
+        <p id="diAbout"></p>
+        <dl class="di-credits" id="diCredits"></dl>
+      </div>
+      <div>
+        <div class="di-kicker">Paroles</div>
+        <div class="di-lyrics" id="diLyrics"></div>
+      </div>
+    </div>
     <audio id="discAudio" preload="none"></audio>
   </div>
 </section>
 
-<section id="clip" class="reveal">
+<section id="suivre" class="reveal">
   <div class="section-index">04</div>
+  <div class="wrap section-inner">
+    <div class="split listen-split">
+      <div>
+        <div class="kicker">Où écouter</div>
+        <h2>Toute la musique,<br><em>où tu veux.</em></h2>
+        <p>Les titres d'onlyjaybaby sont sur toutes les plateformes. Abonne-toi au profil pour retrouver chaque nouvelle sortie dès qu'elle arrive.</p>
+        <div class="artist-links">
+          <a class="al-btn al-main" href="https://open.spotify.com/artist/3vV3IrFa5jiBHDG4ZYkBhI" target="_blank" rel="noopener">S'abonner sur Spotify →</a>
+          <a class="al-btn" href="https://music.apple.com/fr/artist/onlyjaybaby/6812646006" target="_blank" rel="noopener">Apple Music →</a>
+          <a class="al-btn" href="https://instagram.com/onlyjaybabyoff" target="_blank" rel="noopener">Instagram →</a>
+        </div>
+        <div class="follow-box">
+          <div class="fb-title">Ne rate pas la prochaine sortie</div>
+          <ol>
+            <li id="followPresave"><strong>Fais le pré-save d'Allieur</strong> : le titre s'ajoute tout seul à ta bibliothèque le 11 décembre. <a class="js-ete-link" href="https://distrokid.com/hyperfollow/onlyjaybaby/allieur" target="_blank" rel="noopener">Pré-save →</a></li>
+            <li><strong>Abonne-toi sur Spotify</strong> : les nouveaux titres arrivent dans ton Release Radar le vendredi de leur sortie.</li>
+            <li><strong>Suis @onlyjaybabyoff sur Instagram</strong> : dates, extraits et coulisses en avant-première.</li>
+          </ol>
+          <p class="privacy-note">Ces liens ouvrent Spotify, Apple Music ou Instagram. Le site ne te demande ni e-mail ni compte, et ne garde rien sur toi.</p>
+        </div>
+      </div>
+      <div>
+        <div class="kicker">La discographie</div>
+        <ul class="disco-list" id="discoList" aria-label="Tous les titres"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="clip" class="reveal">
+  <div class="section-index">05</div>
   <div class="wrap section-inner">
     <div class="kicker" style="text-align:center;">En images</div>
     <div class="clip-pair">
@@ -836,7 +941,7 @@
 </section>
 
 <section id="gallery" class="reveal">
-  <div class="section-index">05</div>
+  <div class="section-index">06</div>
   <div class="wrap section-inner">
     <div class="kicker" style="text-align:center; margin-bottom:40px;">Galerie</div>
     <div class="gallery-grid">
@@ -847,7 +952,7 @@
 </section>
 
 <section id="fan" class="reveal">
-  <div class="section-index">06</div>
+  <div class="section-index">07</div>
   <div class="wrap section-inner">
     <div class="fan-grid">
       <div>
@@ -875,7 +980,7 @@
 </section>
 
 <section id="vip" class="reveal vip">
-  <div class="section-index">07</div>
+  <div class="section-index">08</div>
   <div class="wrap section-inner">
     <div class="vip-head">
       <div class="kicker" style="font-size:13px; color:var(--gold); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:20px;" id="vipKicker">Espace VIP — verrouillé</div>
@@ -886,6 +991,7 @@
         <button type="submit" class="btn-ghost">Entrer</button>
       </form>
       <div class="vip-msg" id="vipMsg" aria-live="polite"></div>
+      <p class="privacy-note">Le code est vérifié sur ton appareil : rien n'est envoyé.</p>
     </div>
     <div class="vip-tracks" id="vipTrack" hidden>
       <form class="field-row" id="vipTrackForm" hidden>
@@ -935,7 +1041,7 @@
 </section>
 
 <section id="contact" class="reveal">
-  <div class="section-index">08</div>
+  <div class="section-index">09</div>
   <div class="wrap section-inner">
     <div class="split">
       <div>
@@ -949,6 +1055,7 @@
         <textarea id="cf-message" placeholder="Ton message" required></textarea>
         <button type="submit">Envoyer</button>
         <div class="mail-line">Ou écris directement à <span class="addr" id="mailAddr">onlyjaybabyoff@gmail.com</span><button type="button" id="copyMail">Copier</button></div>
+        <p class="privacy-note">Le bouton ouvre ton application mail avec ton message déjà écrit : le site n'envoie rien et ne garde rien.</p>
       </form>
     </div>
   </div>
@@ -963,7 +1070,7 @@
         <a href="mailto:onlyjaybabyoff@gmail.com">Contact / Booking</a>
       </div>
     </div>
-    <div class="foot-note">© 2026 onlyjaybaby — Tous droits réservés.</div>
+    <div class="foot-note">© 2026 onlyjaybaby — Tous droits réservés.<br><span class="foot-privacy">Confidentialité : pas de cookies ni de statistiques. Le thème choisi, le prénom de ta carte de fan et le code VIP restent sur ton appareil. Les polices sont chargées depuis Google Fonts.</span></div>
   </footer>
 </div>
 
@@ -2467,32 +2574,76 @@ var ETE = { date: new Date(2026, 11, 11, 0, 0, 0).getTime(), url: 'https://distr
 })();
 </script>
 <script>
-// SORTIES : carrousel de pochettes + lecteur d'extraits
+// SORTIES : carrousel + lecteur d'extraits + histoire / crédits / paroles + discographie « Où écouter ».
+// Tout vient de RELEASES : pour un nouveau titre, ajouter une entrée ici (et sa carte dans #discsStage).
+// Les textes « about » sont à valider par onlyjaybaby ; « lyrics » ne contient que des paroles confirmées.
 (function(){
   var stage = document.getElementById('discsStage');
   if(!stage) return;
+  var $ = function(id){ return document.getElementById(id); };
   var cards = Array.prototype.slice.call(stage.querySelectorAll('.disc-card'));
-  var glow = document.getElementById('discsGlow'), audio = document.getElementById('discAudio');
-  var play = document.getElementById('discPlay'), icon = document.getElementById('discPlayIcon'), prog = document.getElementById('discProg');
-  var nowImg = document.getElementById('discNowImg'), nowTitle = document.getElementById('discNowTitle'), nowSub = document.getElementById('discNowSub');
-  var link = document.getElementById('discLink'), plats = document.getElementById('discPlatforms');
+  var glow = $('discsGlow'), audio = $('discAudio');
+  var play = $('discPlay'), icon = $('discPlayIcon'), seek = $('discSeek'), time = $('discTime');
+  var nowImg = $('discNowImg'), nowTitle = $('discNowTitle'), nowSub = $('discNowSub');
+  var link = $('discLink'), plats = $('discPlatforms');
+  var SP = 'https://open.spotify.com/', AM = 'https://music.apple.com/fr/album/', HF = 'https://distrokid.com/hyperfollow/onlyjaybaby/';
   var RELEASES = [
-    {title:'Life', cover:'life-cover.jpg', src:'life-clip.mp4', link:'https://distrokid.com/hyperfollow/onlyjaybaby/life', label:'Écouter →', sub:'onlyjaybaby · extrait des coulisses',
-      platforms:[['Spotify', 'https://open.spotify.com/track/630CoxrTU1xtK6bTFOLqdL'], ['Apple Music', 'https://music.apple.com/fr/album/life/6813283540?i=6813283541'], ['YouTube Music', 'https://music.youtube.com/watch?v=QLqpdzLhPEo'], ['Deezer', 'https://link.deezer.com/s/34tEs08K3ZdqpbOyrmtoK']]},
-    {title:'Making peace', cover:'making-peace-cover.jpg', src:'making-peace-audio.mp4', link:'https://distrokid.com/hyperfollow/onlyjaybaby/making-peace', label:'Écouter →', sub:'onlyjaybaby · extrait de 30 s',
-      platforms:[['Toutes les plateformes', 'https://distrokid.com/hyperfollow/onlyjaybaby/making-peace']]},
-    {title:'Sur moi', cover:'sur-moi-cover.jpg', src:null, link:'https://distrokid.com/hyperfollow/onlyjaybaby/sur-moi', label:'Écouter →', sub:'onlyjaybaby',
-      platforms:[['Toutes les plateformes', 'https://distrokid.com/hyperfollow/onlyjaybaby/sur-moi']]},
-    {title:'Pas ma vie', cover:'pas-ma-vie-cover.jpg', src:null, link:'https://distrokid.com/hyperfollow/onlyjaybaby/pas-ma-vie-b--l', label:'Écouter →', sub:'onlyjaybaby',
-      platforms:[['Toutes les plateformes', 'https://distrokid.com/hyperfollow/onlyjaybaby/pas-ma-vie-b--l']]},
-    {title:'Rêve', cover:'reve-cover.jpg', src:null, link:'https://distrokid.com/hyperfollow/onlyjaybaby/rve', label:'Écouter →', sub:'onlyjaybaby',
-      platforms:[['Toutes les plateformes', 'https://distrokid.com/hyperfollow/onlyjaybaby/rve']]},
-    {title:'Allieur', cover:'allieur-cover.jpg', src:null, link:ETE.link(), label:ETE.url ? 'Pré-save →' : 'Suivre →', sub:'Sortie le 11 décembre 2026',
-      platforms:[[ETE.url ? 'Pré-save' : 'Suivre sur Instagram', ETE.link()]]}
+    {title:'Life', cover:'life-cover.jpg', src:'extrait-life.mp3', date:'18 septembre 2026', dur:'2:42', full:HF + 'life',
+      platforms:[['Spotify', SP + 'track/630CoxrTU1xtK6bTFOLqdL'], ['Apple Music', AM + 'life/6813283540?i=6813283541'], ['YouTube Music', 'https://music.youtube.com/watch?v=QLqpdzLhPEo'], ['Deezer', 'https://link.deezer.com/s/34tEs08K3ZdqpbOyrmtoK']],
+      about:"Le premier single, celui qui pose l'univers d'onlyjaybaby : sombre, chaleureux, cinématographique. Un instant de vie qu'on garde en mémoire longtemps après qu'il soit passé."},
+    {title:'Making peace', cover:'making-peace-cover.jpg', src:'extrait-making-peace.mp3', date:'15 octobre 2026', dur:'2:22', full:HF + 'making-peace',
+      platforms:[['Spotify', SP + 'album/7h1xMmUsGIkyW9L0B6tmEH'], ['Apple Music', AM + 'making-peace-single/6823490297']],
+      about:"La suite de Life. Un morceau posé, à 84 BPM, autour d'une idée : faire la paix."},
+    {title:'Sur moi', cover:'sur-moi-cover.jpg', src:'extrait-sur-moi.mp3', date:'23 octobre 2026', dur:'2:35', full:HF + 'sur-moi',
+      platforms:[['Spotify', SP + 'album/3r6rcWpiY3ev26UJbNP70M'], ['Apple Music', AM + 'sur-moi-single/6824273577']],
+      about:"Le troisième titre, et le premier son partagé avec les fans dans l'espace VIP du site avant d'arriver partout."},
+    {title:'Pas ma vie', cover:'pas-ma-vie-cover.jpg', src:'extrait-pas-ma-vie.mp3', date:'13 novembre 2026', dur:'2:23', full:HF + 'pas-ma-vie-b--l', feat:'B & L',
+      platforms:[],
+      about:"Un titre avec B & L. Sur la pochette, une machine à sous rouge s'arrête sur B, un cœur et L."},
+    {title:'Rêve', cover:'reve-cover.jpg', src:'extrait-reve.mp3', date:'27 novembre 2026', dur:'2:32', full:HF + 'rve',
+      platforms:[['Spotify', SP + 'album/1sgP17YavvH9IJtvaL4sAi'], ['Apple Music', AM + 'r%C3%AAve-single/6838592016']],
+      about:"Un homme face au miroir de sa salle de bain, et dans le reflet, l'enfant qu'il était. Un morceau pour se relever, même quand ça fait mal.",
+      lyrics:['Debout, debout,', 'même quand ça fait mal.'], lyricsNote:'Extrait du refrain'},
+    {title:'Allieur', cover:'allieur-cover.jpg', src:'extrait-allieur.mp3', date:'11 décembre 2026', dur:'2:05', full:HF + 'allieur', release:ETE.date,
+      platforms:[],
+      about:"ALLIEUR, peint en graffiti sur un portique d'autoroute, sous le panneau SORTIE. Un son pour partir loin, prendre la sortie et laisser les mêmes rues derrière soi."}
   ];
-  if(Date.now() >= ETE.date){ RELEASES[5].sub = 'onlyjaybaby'; if(ETE.url){ RELEASES[5].label = 'Écouter →'; RELEASES[5].platforms[0][0] = 'Toutes les plateformes'; } }
-  var cur = 5;
+  var now = Date.now();
+  RELEASES.forEach(function(r){ r.soon = !!(r.release && now < r.release); if(r.soon) r.srcLater = r.src, r.src = null; });
+  var cur = 0; RELEASES.forEach(function(r, i){ if(r.src) cur = i; });   // dernier titre écoutable
   var PLAY = 'M7 5v14l12-7z', PAUSE = 'M6 5h4v14H6zM14 5h4v14h-4z';
+  var fmt = function(s){ s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + s % 60; };
+  function el(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
+  function lien(txt, href, cls){ var a = el('a', cls, txt); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; }
+  function artistes(r){ return 'onlyjaybaby' + (r.feat ? ' avec ' + r.feat : ''); }
+
+  // ---------- état du lecteur ----------
+  function loaded(r){ return audio.getAttribute('src') === r.src; }
+  function statut(){
+    var r = RELEASES[cur];
+    if(r.soon){ nowSub.textContent = 'Extrait disponible le ' + r.date.replace(' 2026', ''); return; }
+    if(!loaded(r)){ nowSub.textContent = artistes(r) + ' · extrait de 30 s'; return; }
+    if(audio.error){ nowSub.textContent = 'Extrait indisponible pour le moment'; return; }
+    nowSub.textContent = audio.paused ? (audio.currentTime > 0 ? 'En pause · extrait' : artistes(r) + ' · extrait de 30 s') : 'En lecture · extrait de 30 s';
+  }
+  function temps(){
+    var r = RELEASES[cur], d = loaded(r) && audio.duration ? audio.duration : 30, c = loaded(r) ? audio.currentTime : 0;
+    time.textContent = r.soon ? '— : —' : fmt(c) + ' / ' + fmt(d);
+    var p = d ? c / d * 1000 : 0; seek.value = Math.round(p); seek.style.setProperty('--p', (p / 10) + '%');
+  }
+  function icones(){
+    var on = !audio.paused && loaded(RELEASES[cur]);
+    icon.setAttribute('d', on ? PAUSE : PLAY);
+    play.setAttribute('aria-label', RELEASES[cur].soon ? "L'extrait d'" + RELEASES[cur].title + ' arrive le ' + RELEASES[cur].date : (on ? 'Pause' : "Écouter l'extrait de " + RELEASES[cur].title));
+    document.querySelectorAll('.dr-play').forEach(function(b){
+      var i = +b.getAttribute('data-i'), r = RELEASES[i]; if(r.soon) return;
+      var o = !audio.paused && loaded(r);
+      b.classList.toggle('on', o); b.querySelector('path').setAttribute('d', o ? PAUSE : PLAY);
+      b.setAttribute('aria-label', (o ? 'Pause : ' : "Écouter l'extrait de ") + r.title);
+    });
+  }
+
+  // ---------- affichage du titre choisi ----------
   function layout(){
     cards.forEach(function(c, i){
       var d = i - cur, a = Math.abs(d);
@@ -2502,35 +2653,95 @@ var ETE = { date: new Date(2026, 11, 11, 0, 0, 0).getTime(), url: 'https://distr
     });
     var r = RELEASES[cur];
     glow.style.backgroundImage = 'url("' + r.cover + '")';
-    nowImg.src = r.cover; nowTitle.textContent = r.title; nowSub.textContent = r.sub;
-    link.href = r.link; link.textContent = r.label;
-    play.disabled = !r.src;
-    play.setAttribute('aria-label', r.src ? 'Écouter l\'extrait de ' + r.title : 'Pas encore d\'extrait pour ' + r.title);
+    nowImg.src = r.cover; nowTitle.textContent = r.title;
+    play.disabled = !r.src; seek.disabled = !r.src;
+    if(r.soon){ link.href = ETE.link(); link.textContent = 'Pré-save →'; }
+    else { link.href = r.platforms.length ? r.platforms[0][1] : r.full; link.textContent = 'Écouter en entier →'; }
+    // plateformes
     plats.textContent = '';
-    r.platforms.forEach(function(p){ var a = document.createElement('a'); a.href = p[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = p[0] + ' →'; plats.appendChild(a); });
+    plats.appendChild(el('span', 'dp-label', r.soon ? 'Avant la sortie :' : 'Le titre complet :'));
+    if(r.soon){ plats.appendChild(lien('Pré-save Spotify / Apple Music →', ETE.link())); }
+    else {
+      r.platforms.forEach(function(p){ plats.appendChild(lien(p[0] + ' →', p[1])); });
+      plats.appendChild(lien(r.platforms.length ? 'Toutes les plateformes →' : 'Spotify, Apple Music, Deezer… →', r.full));
+    }
+    // histoire, crédits, paroles
+    $('diTitle').textContent = '« ' + r.title + ' »';
+    $('diAbout').textContent = r.about;
+    var dl = $('diCredits'); dl.textContent = '';
+    [['Artiste', 'onlyjaybaby'], r.feat ? ['Avec', r.feat] : null, [r.soon ? 'Sortie prévue' : 'Sortie', r.date], ['Durée', r.dur], ['Distribution', 'DistroKid']].forEach(function(c){
+      if(!c) return; dl.appendChild(el('dt', '', c[0])); dl.appendChild(el('dd', '', c[1]));
+    });
+    var ly = $('diLyrics'); ly.textContent = '';
+    if(r.lyrics){
+      var q = el('blockquote'); r.lyrics.forEach(function(l, i){ if(i) q.appendChild(document.createElement('br')); q.appendChild(document.createTextNode(l)); });
+      ly.appendChild(q); ly.appendChild(el('p', 'di-note', r.lyricsNote + '. Les paroles complètes arrivent bientôt.'));
+    } else {
+      ly.appendChild(el('p', 'di-note', r.soon ? 'Les paroles arrivent avec la sortie, le ' + r.date + '.' : 'Les paroles de « ' + r.title + ' » arrivent bientôt sur le site.'));
+    }
+    statut(); temps(); icones();
   }
-  function stop(){ audio.pause(); icon.setAttribute('d', PLAY); prog.style.transform = 'scaleX(0)'; }
-  function go(i){ i = Math.max(0, Math.min(cards.length - 1, i)); if(i === cur) return; stop(); audio.removeAttribute('src'); cur = i; layout(); }
-  cards.forEach(function(c, i){ c.addEventListener('click', function(){ if(i !== cur) go(i); else if(RELEASES[i].src) toggle(); else window.open(RELEASES[i].link, '_blank', 'noopener'); }); });
-  document.getElementById('discPrev').addEventListener('click', function(){ go(cur - 1); });
-  document.getElementById('discNext').addEventListener('click', function(){ go(cur + 1); });
+  function stop(){ audio.pause(); }
+  function go(i){
+    i = Math.max(0, Math.min(cards.length - 1, i)); if(i === cur) return;
+    stop(); cur = i; layout();
+  }
+  function lance(){
+    var r = RELEASES[cur]; if(!r.src) return;
+    if(!loaded(r)){ audio.src = r.src; nowSub.textContent = 'Chargement…'; }
+    var lv = $('lifeVideo'); if(lv) lv.pause();
+    var p = audio.play(); if(p && p.catch) p.catch(function(){ statut(); icones(); });
+  }
+  function toggle(){ if(!audio.paused && loaded(RELEASES[cur])) audio.pause(); else lance(); }
+
+  cards.forEach(function(c, i){ c.addEventListener('click', function(){ if(i !== cur) go(i); else if(RELEASES[i].src) toggle(); else window.open(ETE.link(), '_blank', 'noopener'); }); });
+  $('discPrev').addEventListener('click', function(){ go(cur - 1); });
+  $('discNext').addEventListener('click', function(){ go(cur + 1); });
   stage.addEventListener('keydown', function(e){ if(e.key === 'ArrowLeft'){ e.preventDefault(); go(cur - 1); } if(e.key === 'ArrowRight'){ e.preventDefault(); go(cur + 1); } });
   var sx = null;
   stage.addEventListener('pointerdown', function(e){ sx = e.clientX; });
   stage.addEventListener('pointerup', function(e){ if(sx === null) return; var dx = e.clientX - sx; sx = null; if(Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); });
-  function toggle(){
-    var r = RELEASES[cur]; if(!r.src) return;
-    if(!audio.paused){ audio.pause(); return; }
-    if(audio.getAttribute('src') !== r.src) audio.src = r.src;
-    var lv = document.getElementById('lifeVideo'); if(lv) lv.pause();
-    var p = audio.play(); if(p && p.catch) p.catch(function(){ icon.setAttribute('d', PLAY); });
-  }
   play.addEventListener('click', toggle);
-  audio.addEventListener('play', function(){ icon.setAttribute('d', PAUSE); });
-  audio.addEventListener('pause', function(){ icon.setAttribute('d', PLAY); });
-  audio.addEventListener('ended', function(){ stop(); });
-  audio.addEventListener('timeupdate', function(){ if(audio.duration) prog.style.transform = 'scaleX(' + (audio.currentTime / audio.duration) + ')'; });
-  if('IntersectionObserver' in window){ new IntersectionObserver(function(en){ if(!en[0].isIntersecting) audio.pause(); }).observe(stage); }
+  seek.addEventListener('input', function(){
+    var r = RELEASES[cur]; if(!r.src) return;
+    if(!loaded(r)){ audio.src = r.src; audio.addEventListener('loadedmetadata', function f(){ audio.removeEventListener('loadedmetadata', f); audio.currentTime = seek.value / 1000 * audio.duration; temps(); }); return; }
+    if(audio.duration) audio.currentTime = seek.value / 1000 * audio.duration; temps();
+  });
+  ['play', 'pause', 'playing', 'error', 'emptied'].forEach(function(ev){ audio.addEventListener(ev, function(){ statut(); icones(); }); });
+  audio.addEventListener('timeupdate', temps);
+  audio.addEventListener('loadedmetadata', temps);
+  audio.addEventListener('ended', function(){ audio.currentTime = 0; statut(); temps(); icones(); });
+
+  // ---------- discographie (section « Où écouter ») ----------
+  var list = $('discoList');
+  if(list){
+    RELEASES.slice().reverse().forEach(function(r){
+      var i = RELEASES.indexOf(r), li = el('li', 'disco-row');
+      var im = el('img'); im.src = r.cover; im.alt = ''; im.width = 56; im.height = 56; im.loading = 'lazy'; li.appendChild(im);
+      var mid = el('div');
+      mid.appendChild(el('div', 'dr-title', r.title + (r.feat ? ' (avec ' + r.feat + ')' : '')));
+      mid.appendChild(el('div', 'dr-meta', (r.soon ? 'Sort le ' : '') + r.date + ' · ' + r.dur));
+      var ls = el('div', 'dr-links');
+      if(r.soon) ls.appendChild(lien('Pré-save →', ETE.link()));
+      else { r.platforms.slice(0, 2).forEach(function(p){ ls.appendChild(lien(p[0], p[1])); }); ls.appendChild(lien(r.platforms.length ? 'Toutes' : 'Toutes les plateformes', r.full)); }
+      mid.appendChild(ls); li.appendChild(mid);
+      var b = el('button', 'dr-play'); b.type = 'button'; b.setAttribute('data-i', i);
+      if(r.soon){ b.disabled = true; b.textContent = r.date.replace(/ 2026$/, '').replace('décembre', 'déc.'); b.setAttribute('aria-label', "Extrait d'" + r.title + ' disponible le ' + r.date); }
+      else {
+        b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + PLAY + '"/></svg>';
+        b.addEventListener('click', function(){ if(cur !== i){ go(i); lance(); } else toggle(); });
+      }
+      li.appendChild(b); list.appendChild(li);
+    });
+  }
+  var fp = $('followPresave'); if(fp && !RELEASES[RELEASES.length - 1].soon) fp.hidden = true;
+
+  // « Écouter maintenant » depuis la borne d'arcade : dernier titre sorti, lancé tout de suite
+  window.addEventListener('ojb:ecouter', function(){
+    var last = 0; RELEASES.forEach(function(r, i){ if(r.src) last = i; });
+    if(cur !== last){ stop(); cur = last; layout(); }
+    lance();
+  });
   layout();
 })();
 </script>
