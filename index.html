@@ -5,8 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>onlyjaybaby</title>
 <meta name="description" content="Allieur, le nouveau single d'onlyjaybaby, sort le 11 décembre 2026. Rêve, Pas ma vie, Sur moi, Making peace et Life déjà disponibles.">
+<script>
+  // borne d'arcade d'entrée : une fois par session, forcée avec ?jeu, jamais sur un lien vers une section (#...)
+  (function(){ var r = document.documentElement, s = '';
+    try{ s = sessionStorage.getItem('ojb-arcade') || ''; }catch(e){}
+    if(/[?&]jeu\b/.test(location.search) || (!s && !location.hash)) r.classList.add('arcade-on'); })();
+</script>
+<link rel="stylesheet" href="arcade.css">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=Anton&display=swap');
 
   :root{
     --bg:#0b0a08;
@@ -596,6 +603,51 @@
 </head>
 <body>
 
+<div class="arcade" id="arcade" role="dialog" aria-modal="true" aria-label="Mini-jeu d'entrée : prends la sortie Allieur">
+  <div class="ac-cab" id="acCab">
+    <div class="ac-top">
+      <span class="ac-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6" fill="none" stroke="#1f4a14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="ac-spk" aria-hidden="true"></span>
+      <div class="ac-labels" aria-hidden="true">
+        <span><b>onlyjaybaby</b>nouveau single</span>
+        <span><b>Allieur</b>sortie 11.12.2026</span>
+      </div>
+      <span class="ac-spk" aria-hidden="true"></span>
+    </div>
+    <div class="ac-bezel">
+      <div class="ac-screen" id="acScreen" tabindex="0" aria-label="Écran du jeu. Entrée pour jouer, flèches gauche et droite pour changer de voie.">
+        <canvas id="acCanvas" aria-hidden="true"></canvas>
+        <div class="ac-title">
+          <h1>Let's<br>play a<br>game.</h1>
+          <svg viewBox="0 0 120 70" aria-hidden="true"><g class="ac-arrow"><path d="M4 35h100M74 6l30 29-30 29" fill="none" stroke="rgba(31,74,20,.88)" stroke-width="9" stroke-linecap="square"/></g></svg>
+        </div>
+        <div class="ac-press" aria-hidden="true">Appuie pour jouer</div>
+        <div class="ac-msg" id="acMsg" aria-live="polite"></div>
+        <div class="ac-glass" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="ac-panel">
+      <button type="button" class="ac-stick" id="acLeft" aria-label="Voie de gauche"><span class="ac-rod"></span><span class="lbl" aria-hidden="true">←</span></button>
+      <div class="ac-btns">
+        <button type="button" class="ac-snd" id="acSnd" aria-pressed="true" aria-label="Couper le son">♪</button>
+        <button type="button" class="ac-start" id="acStart">Jouer</button>
+      </div>
+      <button type="button" class="ac-stick" id="acRight" aria-label="Voie de droite"><span class="ac-rod"></span><span class="lbl" aria-hidden="true">→</span></button>
+    </div>
+    <div class="ac-base">
+      <span class="ac-coin" aria-hidden="true"></span>
+      <div class="ac-labels" aria-hidden="true">
+        <span><b>Le jeu</b>prends la sortie</span>
+        <span><b>Commandes</b>← → ou touche l'écran</span>
+        <span><b>Vies</b>3 voitures max</span>
+        <span><b>À la fin</b>la promo d'Allieur</span>
+      </div>
+      <span class="ac-coin" aria-hidden="true"></span>
+    </div>
+  </div>
+  <button type="button" class="ac-skip" id="acSkip">Passer · entrer sur le site →</button>
+</div>
+
 <svg class="grain" width="100%" height="100%">
   <filter id="noiseFilter">
     <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
@@ -629,6 +681,7 @@
     <li><a href="#fan" class="fs-link">Pour toi</a></li>
     <li><a href="#vip" class="fs-link">VIP</a></li>
     <li><a href="#contact" class="fs-link">Contact</a></li>
+    <li><a href="./?jeu" class="fs-link">Le jeu</a></li>
   </ul>
 </div>
 
@@ -2481,5 +2534,6 @@ var ETE = { date: new Date(2026, 11, 11, 0, 0, 0).getTime(), url: 'https://distr
   layout();
 })();
 </script>
+<script src="arcade.js" defer></script>
 </body>
 </html>
