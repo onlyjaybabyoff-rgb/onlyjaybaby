@@ -695,36 +695,6 @@
   .pr-alt b{ color:#b8f04a; letter-spacing:.12em; }
   @media (prefers-reduced-motion: reduce){ .btn-premiere, .pr-num.go, .pr-step{ animation:none !important; } }
 
-  /* ---------- kit pour créer ---------- */
-  .kit-head{ max-width:640px; margin-bottom:44px; }
-  .kit-head .kicker{ font-size:13px; color:var(--gold); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:20px; }
-  .kit-head h2{ font-family:var(--font-display); font-weight:300; font-size:clamp(34px,5vw,58px); line-height:1.05; margin:0 0 26px 0; }
-  .kit-head h2 em{ font-style:italic; color:var(--gold-bright); font-weight:500; }
-  .kit-head p{ font-size:17px; line-height:1.8; color:var(--smoke); max-width:52ch; margin:0; }
-  .kit-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:22px; }
-  .kit-card{ border:1px solid var(--hairline); border-radius:18px; padding:20px; display:grid; gap:16px; background:rgba(255,255,255,.015); }
-  .kit-top{ display:grid; grid-template-columns:72px 1fr; gap:16px; align-items:center; }
-  .kit-top img{ width:72px; height:72px; border-radius:10px; object-fit:cover; display:block; }
-  .kit-name{ font-family:var(--font-display); font-size:28px; line-height:1.1; color:var(--cream); }
-  .kit-meta{ font-size:12px; color:var(--smoke); letter-spacing:.04em; margin-top:4px; }
-  .kit-files{ list-style:none; margin:0; padding:0; display:grid; gap:2px; }
-  .kit-file{ display:grid; grid-template-columns:40px 1fr auto; gap:12px; align-items:center; padding:10px 0; border-top:1px solid var(--hairline); }
-  .kit-play{ width:40px; height:40px; border-radius:50%; border:1px solid var(--hairline); background:none; color:var(--cream); cursor:pointer; display:grid; place-items:center; }
-  .kit-play:hover, .kit-play[aria-pressed="true"]{ border-color:var(--gold); color:var(--gold-bright); }
-  .kit-play svg{ width:15px; height:15px; fill:currentColor; }
-  .kit-fname{ font-size:14px; color:var(--cream); font-weight:600; }
-  .kit-fsub{ display:block; font-size:12px; color:var(--smoke); font-weight:400; margin-top:2px; }
-  .kit-dl{ font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-bright); padding:10px 0 10px 8px; white-space:nowrap; }
-  .kit-dl:hover{ color:var(--cream); }
-  .kit-soon{ font-size:14px; color:var(--smoke); line-height:1.55; padding:12px 0 4px; border-top:1px solid var(--hairline); }
-  .kit-soon a{ color:var(--gold-bright); border-bottom:1px solid var(--hairline); }
-  .kit-rules{ display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; margin-top:34px; padding:24px; border:1px solid var(--hairline); border-radius:18px; }
-  .kr-title{ font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; margin-bottom:10px; color:var(--cream); }
-  .kr-title.ok{ color:#9fd86a; } .kr-title.no{ color:var(--ember); }
-  .kit-rules ul{ margin:0; padding-left:18px; display:grid; gap:7px; font-size:14px; line-height:1.5; color:var(--smoke); }
-  .kit-rules + .privacy-note a, .kit-head a{ color:var(--gold-bright); border-bottom:1px solid var(--hairline); }
-  @media (max-width:820px){ .kit-rules{ grid-template-columns:1fr; } }
-
   /* ---------- fonds d'écran ---------- */
   .fonds-hint{ font-size:14px; color:var(--smoke); }
   .split p.fonds-hint a{ color:var(--gold-bright); border-bottom:1px solid var(--hairline); }
@@ -872,7 +842,6 @@
     <li><a href="#univers" class="fs-link">L'univers</a></li>
     <li><a href="#ecoute" class="fs-link">Écouter</a></li>
     <li><a href="#suivre" class="fs-link">Où écouter</a></li>
-    <li><a href="#creer" class="fs-link">Créer</a></li>
     <li><a href="#gallery" class="fs-link">Galerie</a></li>
     <li><a href="#fan" class="fs-link">Pour toi</a></li>
     <li><a href="#fonds" class="fs-link">Fonds d'écran</a></li>
@@ -916,7 +885,6 @@
     <h2 class="pr-title">Allieur est sorti.</h2>
     <div class="pr-actions">
       <a class="pr-main js-ete-link" href="https://distrokid.com/hyperfollow/onlyjaybaby/allieur" target="_blank" rel="noopener">Écouter en entier →</a>
-      <a class="pr-alt" href="#creer" data-close>Fais ta version : le kit</a>
       <a class="pr-alt" href="#fonds" data-close data-fonds>Fonds d'écran · code <b>PORTIQUE</b></a>
     </div>
     <button type="button" class="pr-again" data-go="count">Revoir la première</button>
@@ -931,12 +899,11 @@
   <a href="#univers" data-target="univers"><span class="bar"></span><span class="num">03</span></a>
   <a href="#ecoute" data-target="ecoute"><span class="bar"></span><span class="num">04</span></a>
   <a href="#suivre" data-target="suivre"><span class="bar"></span><span class="num">05</span></a>
-  <a href="#creer" data-target="creer"><span class="bar"></span><span class="num">06</span></a>
-  <a href="#gallery" data-target="gallery"><span class="bar"></span><span class="num">07</span></a>
-  <a href="#fan" data-target="fan"><span class="bar"></span><span class="num">08</span></a>
-  <a href="#fonds" data-target="fonds"><span class="bar"></span><span class="num">09</span></a>
-  <a href="#vip" data-target="vip"><span class="bar"></span><span class="num">10</span></a>
-  <a href="#contact" data-target="contact"><span class="bar"></span><span class="num">11</span></a>
+  <a href="#gallery" data-target="gallery"><span class="bar"></span><span class="num">06</span></a>
+  <a href="#fan" data-target="fan"><span class="bar"></span><span class="num">07</span></a>
+  <a href="#fonds" data-target="fonds"><span class="bar"></span><span class="num">08</span></a>
+  <a href="#vip" data-target="vip"><span class="bar"></span><span class="num">09</span></a>
+  <a href="#contact" data-target="contact"><span class="bar"></span><span class="num">10</span></a>
 </div>
 
 <div class="hero" id="hero">
@@ -1118,45 +1085,8 @@
   </div>
 </section>
 
-<section id="creer" class="reveal">
-  <div class="section-index">06</div>
-  <div class="wrap section-inner">
-    <div class="kit-head">
-      <div class="kicker">Kit pour créer</div>
-      <h2>Fais<br><em>ta version.</em></h2>
-      <p>Une boucle instrumentale, la voix seule du refrain et le refrain prêt pour tes vidéos. Télécharge, crée, poste. Les règles sont juste en dessous.</p>
-    </div>
-    <div class="kit-grid" id="kitGrid"></div>
-    <div class="kit-rules">
-      <div>
-        <div class="kr-title ok">Tu peux</div>
-        <ul>
-          <li>l'utiliser dans tes TikToks, Reels et Shorts ;</li>
-          <li>faire un remix, un edit ou une reprise et le poster gratuitement (TikTok, Instagram, YouTube, SoundCloud) ;</li>
-          <li>le jouer en DJ set.</li>
-        </ul>
-      </div>
-      <div>
-        <div class="kr-title">Pense à</div>
-        <ul>
-          <li>créditer « son : onlyjaybaby – le titre » ;</li>
-          <li>taguer @onlyjaybabyoff : les meilleures versions seront repostées.</li>
-        </ul>
-      </div>
-      <div>
-        <div class="kr-title no">Pas sans accord</div>
-        <ul>
-          <li>sortir ta version sur Spotify, Apple Music, Deezer ou une autre plateforme ;</li>
-          <li>la vendre, ou la déclarer dans Content ID ou une société de droits.</li>
-        </ul>
-      </div>
-    </div>
-    <p class="privacy-note">Les fichiers se téléchargent directement, sans inscription ni e-mail. Pour sortir ton remix officiellement, écris via le <a href="#contact">formulaire de contact</a>.</p>
-  </div>
-</section>
-
 <section id="gallery" class="reveal">
-  <div class="section-index">07</div>
+  <div class="section-index">06</div>
   <div class="wrap section-inner">
     <div class="kicker" style="text-align:center; margin-bottom:40px;">Galerie</div>
     <div class="gallery-grid">
@@ -1167,7 +1097,7 @@
 </section>
 
 <section id="fan" class="reveal">
-  <div class="section-index">08</div>
+  <div class="section-index">07</div>
   <div class="wrap section-inner">
     <div class="fan-grid">
       <div>
@@ -1195,7 +1125,7 @@
 </section>
 
 <section id="fonds" class="reveal">
-  <div class="section-index">09</div>
+  <div class="section-index">08</div>
   <div class="wrap section-inner">
     <div class="split fonds-split">
       <div>
@@ -1216,7 +1146,7 @@
 </section>
 
 <section id="vip" class="reveal vip">
-  <div class="section-index">10</div>
+  <div class="section-index">09</div>
   <div class="wrap section-inner">
     <div class="vip-head">
       <div class="kicker" style="font-size:13px; color:var(--gold); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:20px;" id="vipKicker">Espace VIP — verrouillé</div>
@@ -1277,7 +1207,7 @@
 </section>
 
 <section id="contact" class="reveal">
-  <div class="section-index">11</div>
+  <div class="section-index">10</div>
   <div class="wrap section-inner">
     <div class="split">
       <div>
@@ -2989,7 +2919,7 @@ var ETE = { date: new Date(2026, 11, 11, 0, 0, 0).getTime(), url: 'https://distr
 })();
 </script>
 <script>
-// ===== Pour les fans : première écoute, kit pour créer, fonds d'écran =====
+// ===== Pour les fans : première écoute, fonds d'écran =====
 (function(){
   var $ = function(id){ return document.getElementById(id); };
   var now = function(){ return Date.now(); };
@@ -3097,60 +3027,6 @@ var ETE = { date: new Date(2026, 11, 11, 0, 0, 0).getTime(), url: 'https://distr
     window.addEventListener('ojb:premiere', ouvre);
   }
   window.ojbPremiere = ouvre;
-
-  // ---------- KIT POUR CRÉER ----------
-  var KIT = [
-    {titre:'Allieur', cover:'allieur-cover.jpg', bpm:116, ton:'Mi mineur', mesures:8, release:ETE.date, nom:'allieur', fichiers:[
-      ['allieur-boucle-instru-116bpm.wav', 'Boucle instrumentale', 'WAV · 8 mesures, en boucle parfaite'],
-      ['allieur-voix-refrain-116bpm.wav', 'Voix seule du refrain', 'WAV · calée sur la boucle'],
-      ['allieur-refrain-pour-tes-videos.mp3', 'Le refrain pour tes vidéos', 'MP3 · 18 s']]},
-    {titre:'Rêve', cover:'reve-cover.jpg', bpm:149, ton:'Sol mineur', mesures:8, nom:'reve', fichiers:[
-      ['reve-boucle-instru-149bpm.wav', 'Boucle instrumentale', 'WAV · 8 mesures, en boucle parfaite'],
-      ['reve-voix-refrain-149bpm.wav', 'Voix seule du refrain', 'WAV · « Debout, debout »'],
-      ['reve-refrain-pour-tes-videos.mp3', 'Le refrain pour tes vidéos', 'MP3 · 19 s']]}
-  ];
-  var grid = $('kitGrid');
-  if(grid){
-    var ecouteur = new Audio(); ecouteur.preload = 'none'; var enCours = null;
-    var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>', PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
-    function etat(b, on){ b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.innerHTML = on ? PAUSE : PLAY; }
-    ecouteur.addEventListener('ended', function(){ if(enCours){ etat(enCours, false); enCours = null; } });
-    ecouteur.addEventListener('pause', function(){ if(enCours && ecouteur.paused){ etat(enCours, false); } });
-    ecouteur.addEventListener('play', function(){ if(enCours) etat(enCours, true); });
-    document.body.appendChild(ecouteur); ecouteur.hidden = true;
-    var ordre = KIT.slice(); if(!sortie()) ordre.reverse();
-    ordre.forEach(function(k){
-      var dispo = !k.release || sortie();
-      var c = document.createElement('article'); c.className = 'kit-card';
-      c.innerHTML = '<div class="kit-top"><img alt="" width="72" height="72"><div><div class="kit-name"></div><div class="kit-meta"></div></div></div>';
-      c.querySelector('img').src = k.cover; c.querySelector('.kit-name').textContent = k.titre;
-      c.querySelector('.kit-meta').textContent = k.bpm + ' BPM · ' + k.ton + ' · ' + k.mesures + ' mesures';
-      if(dispo){
-        var ul = document.createElement('ul'); ul.className = 'kit-files';
-        k.fichiers.forEach(function(f){
-          var li = document.createElement('li'); li.className = 'kit-file';
-          li.innerHTML = '<button type="button" class="kit-play" aria-pressed="false"></button><span class="kit-fname"></span><a class="kit-dl">Télécharger</a>';
-          var b = li.querySelector('.kit-play'); etat(b, false); b.setAttribute('aria-label', 'Écouter : ' + f[1] + ' de ' + k.titre);
-          var nm = li.querySelector('.kit-fname'); nm.textContent = f[1]; var sub = document.createElement('span'); sub.className = 'kit-fsub'; sub.textContent = f[2]; nm.appendChild(sub);
-          var a = li.querySelector('.kit-dl'); a.href = 'kit/' + f[0]; a.setAttribute('download', 'onlyjaybaby-' + f[0]); a.setAttribute('aria-label', 'Télécharger : ' + f[1] + ' de ' + k.titre);
-          b.addEventListener('click', function(){
-            if(enCours === b && !ecouteur.paused){ ecouteur.pause(); return; }
-            if(enCours) etat(enCours, false);
-            enCours = b; ecouteur.src = 'kit/' + f[0]; ecouteur.loop = /boucle|voix/.test(f[0]);
-            var p = ecouteur.play(); if(p && p.catch) p.catch(function(){ etat(b, false); });
-          });
-          ul.appendChild(li);
-        });
-        c.appendChild(ul);
-      } else {
-        var s = document.createElement('p'); s.className = 'kit-soon';
-        s.innerHTML = 'La boucle, la voix seule et le refrain arrivent <strong>le 11 décembre</strong>, avec la sortie. En attendant, fais le <a class="js-ete-link" target="_blank" rel="noopener">pré-save</a>.';
-        s.querySelector('a').href = ETE.link();
-        c.appendChild(s);
-      }
-      grid.appendChild(c);
-    });
-  }
 
   // ---------- FONDS D'ÉCRAN ----------
   var FONDS = [['allieur-jour', 'Allieur · jour'], ['allieur-nuit', 'Allieur · nuit'], ['reve', 'Rêve']];
